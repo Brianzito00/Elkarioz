@@ -3880,6 +3880,31 @@
         } catch(e) { console.error(e); closeDiceRoll(); }
     }
 
+    function rolarExpressaoComDados(expressao, multiplicador = 1) {
+        const texto = String(expressao || '').toLowerCase().replace(/\s+/g, '');
+        if (!texto || texto === '-') return { total: 0, dados: [] };
+        const tokens = texto.match(/[+-]?(?:\d*d\d+|\d+)/g) || [];
+        if (tokens.join('') !== texto) return null;
+        let total = 0;
+        const dados = [];
+        for (const token of tokens) {
+            const sinal = token.startsWith('-') ? -1 : 1;
+            const limpo = token.replace(/^[+-]/, '');
+            const dado = limpo.match(/^(\d*)d(\d+)$/);
+            if (dado) {
+                const quantidade = Math.min(200, (parseInt(dado[1], 10) || 1) * multiplicador);
+                const lados = parseInt(dado[2], 10);
+                if (!Number.isInteger(lados) || lados < 2 || lados > 1000) return null;
+                for (let i = 0; i < quantidade; i++) {
+                    const valor = Math.floor(Math.random() * lados) + 1;
+                    dados.push({ sides: lados, value: valor, sign: sinal });
+                    total += sinal * valor;
+                }
+            } else total += sinal * parseInt(limpo, 10);
+        }
+        return { total, dados };
+    }
+
     function calcularDanoStr(expressao, mult = 1) {
         if(!expressao || expressao === '-') return 0; let str = expressao.toLowerCase().replace(/\s+/g, ''); let parsedStr = str; let diceRegex = /(\d*)d(\d+)/g; let match;
         while((match = diceRegex.exec(str)) !== null) { let qtd = (parseInt(match[1]) || 1) * mult; let faces = parseInt(match[2]) || 1; let soma = 0; for(let i=0; i<qtd; i++) soma += Math.floor(Math.random() * faces) + 1; parsedStr = parsedStr.replace(match[0], soma); }
