@@ -363,6 +363,7 @@
   // Exposição pública apenas para botões do template HTML.
   window.trocarVisaoArsenal = trocarVisaoArsenal;
   window.fecharCatalogoArsenal = fecharCatalogoArsenal;
+  window.filtrarTipoCatalogoArsenal = filtrarTipoCatalogoArsenal;
   window.renderizarCatalogoArsenal = renderizarCatalogoArsenal;
   window.adicionarDoCatalogoArsenal = adicionarDoCatalogoArsenal;
   window.enviarDoCatalogoArsenal = enviarDoCatalogoArsenal;
