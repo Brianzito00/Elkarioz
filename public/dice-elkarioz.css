@@ -46,8 +46,29 @@
   transform:translateY(8px);
   pointer-events:none;
 }
+#dice-result-container.elkarioz-dice-pending{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
 #dice-result-container.elkarioz-dice-pending .elkarioz-dice-wrap{
-  margin-bottom:0;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:24px;
+  display:grid;
+  place-items:center;
+  transform:none;
+  z-index:2;
+}
+#dice-result-container.elkarioz-dice-pending .elkarioz-dice-canvas{
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
 }
 #dice-result-container .pop-pericia-nome,
 #dice-result-container .pop-total,
