@@ -1,0 +1,25 @@
+/* Rolagem 3D Elkarioz — pergaminho, vinho e oliva */
+#dice-result-container .elkarioz-dice-wrap{
+  width:min(100%,420px); min-height:156px; margin:4px auto 12px;
+  display:grid; place-items:center; overflow:hidden;
+  border:1px solid #b69a7e; border-radius:12px;
+  background:radial-gradient(ellipse at 50% 42%,#f8edda 0%,#ead8bb 62%,#dfc7a5 100%);
+  box-shadow:inset 0 2px 12px rgba(75,37,32,.12),0 5px 14px rgba(75,37,32,.10);
+}
+#dice-result-container .elkarioz-dice-canvas{
+  display:block; width:min(100%,390px); height:auto; min-height:150px;
+}
+#dice-result-container.elkarioz-dice-pending .pop-total,
+#dice-result-container.elkarioz-dice-pending .pop-categoria-badge,
+#dice-result-container.elkarioz-dice-pending .pop-detalhes,
+#dice-result-container.elkarioz-dice-pending .pop-hint{
+  opacity:0; transform:translateY(5px);
+}
+#dice-result-container .pop-total,
+#dice-result-container .pop-categoria-badge,
+#dice-result-container .pop-detalhes,
+#dice-result-container .pop-hint{transition:opacity .35s ease,transform .35s ease}
+@media(prefers-reduced-motion:reduce){
+  #dice-result-container .pop-total,#dice-result-container .pop-categoria-badge,
+  #dice-result-container .pop-detalhes,#dice-result-container .pop-hint{transition:none}
+}
