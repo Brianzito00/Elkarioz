@@ -2026,23 +2026,21 @@
 
                     <section id="arsenal-catalogo" class="arsenal-catalogo-area" aria-label="Catálogo de armas e itens" hidden>
                         <div class="arsenal-catalogo-filtros">
-                            <label>Pesquisar equipamento
-                                <input type="search" id="arsenal-catalogo-busca" placeholder="Nome, descrição, tipo ou dano..." oninput="renderizarCatalogoArsenal()" autocomplete="off">
+                            <label class="arsenal-catalogo-pesquisa">Pesquisar equipamento
+                                <input type="search" id="arsenal-catalogo-busca" placeholder="Pesquisar equipamentos..." oninput="renderizarCatalogoArsenal()" autocomplete="off">
                             </label>
-                            <label>Tipo
-                                <select id="arsenal-catalogo-tipo" onchange="renderizarCatalogoArsenal()">
-                                    <option value="todos">Todos os tipos</option>
-                                    <option value="corpo">Armas corpo a corpo</option>
-                                    <option value="dist">Armas à distância</option>
-                                    <option value="comum">Itens e proteções</option>
-                                </select>
-                            </label>
-                            <label>Categoria
+                            <label class="arsenal-catalogo-categoria">Categoria
                                 <select id="arsenal-catalogo-grupo" onchange="renderizarCatalogoArsenal()">
                                     <option value="todos">Todas as categorias</option>
                                 </select>
                             </label>
                         </div>
+                        <nav class="arsenal-catalogo-tabs" aria-label="Filtrar equipamentos">
+                            <button type="button" class="arsenal-catalogo-tab ativo" data-arsenal-tipo="todos" aria-pressed="true" onclick="filtrarTipoCatalogoArsenal('todos')">Todos</button>
+                            <button type="button" class="arsenal-catalogo-tab" data-arsenal-tipo="corpo" aria-pressed="false" onclick="filtrarTipoCatalogoArsenal('corpo')">Corpo a corpo</button>
+                            <button type="button" class="arsenal-catalogo-tab" data-arsenal-tipo="dist" aria-pressed="false" onclick="filtrarTipoCatalogoArsenal('dist')">À distância</button>
+                            <button type="button" class="arsenal-catalogo-tab" data-arsenal-tipo="comum" aria-pressed="false" onclick="filtrarTipoCatalogoArsenal('comum')">Itens e proteções</button>
+                        </nav>
                         <div class="arsenal-catalogo-barra">
                             <strong id="arsenal-catalogo-contador">101 modelos</strong>
                             <span>Dados e pesos sugeridos: personalize conforme as regras da sua campanha.</span>
