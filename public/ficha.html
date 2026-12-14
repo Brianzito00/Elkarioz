@@ -6276,28 +6276,17 @@
     }
 
     function animacaoFallback(nomeDisplay, bonusDisplay, borderColor, isCalcDano) {
-        const box = document.getElementById('dice-result-container'); 
-        const text = document.getElementById('dice-text'); 
-        const overlay = document.getElementById('dice-overlay-click');
-        
-        box.style.opacity = '1';
-        box.style.zIndex = "9999"; 
-        overlay.style.zIndex = "9998";
-        box.style.animation = 'diceSpreadEffect 0.6s ease-out forwards';
+        // Não reproduz mais a antiga caixa "Sorteando...".
+        // O resultado final abre diretamente e a animação 3D do Elkarioz
+        // é executada no canvas do próprio resultado.
+        clearInterval(animacaoGiro);
         currentRollData.isFisico = false;
-
-        let hint = isCalcDano ? "Calculando Dano..." : "Sorteando...";
-        let frames = 0;
-        animacaoGiro = setInterval(() => {
-            let tempDado = Math.floor(Math.random() * 20) + 1;
-            let displayNum = isCalcDano ? tempDado : tempDado + bonusDisplay;
-            text.innerHTML = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nomeDisplay}</span><span class="pop-total" style="color: #bbb;">${displayNum}</span><small class="pop-hint">${hint}</small>`;
-
-            if (++frames >= 12) { 
-                clearInterval(animacaoGiro);
-                mostrarResultadoFinal();
-            }
-        }, 50);
+        const box = document.getElementById('dice-result-container');
+        const overlay = document.getElementById('dice-overlay-click');
+        box.style.opacity = '1';
+        box.style.zIndex = '9999';
+        overlay.style.zIndex = '9998';
+        mostrarResultadoFinal();
     }
 
     function calcularDanoStr(expressao, mult = 1) {
