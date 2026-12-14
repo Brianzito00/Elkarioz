@@ -3864,25 +3864,20 @@
 
     function iniciarGiroDado(nomeDisplay, bonusDisplay, borderColor, isCalcDano = false) {
         try {
-            // Remove a antiga animação textual "Sorteando...".
-            // O resultado é calculado uma única vez e a animação 3D do
-            // Elkarioz acontece no canvas exibido junto ao resultado.
             clearInterval(animacaoGiro);
             const box = document.getElementById('dice-result-container');
             const overlay = document.getElementById('dice-overlay-click');
-            box.style.display = 'flex';
-            overlay.style.display = 'block';
-            box.classList.remove('dice-pop-out');
-            box.classList.add('dice-pop-active');
+            box.style.display = 'flex'; overlay.style.display = 'block';
+            box.classList.remove('dice-pop-out'); box.classList.add('dice-pop-active');
             box.style.borderColor = borderColor;
             box.style.animation = 'diceSpreadEffect 0.6s ease-out forwards';
-            overlay.onclick = handleDiceClick;
-            box.onclick = handleDiceClick;
+            overlay.onclick = handleDiceClick; box.onclick = handleDiceClick;
+            if (isCalcDano && currentRollData.isDano) {
+                const rolled = rolarExpressaoComDados(currentRollData.expressao);
+                if (rolled) { currentRollData.totalDanoRolado = rolled.total; currentRollData.dadosRolados = rolled.dados; }
+            }
             mostrarResultadoFinal();
-        } catch(e) {
-            console.error(e);
-            closeDiceRoll();
-        }
+        } catch(e) { console.error(e); closeDiceRoll(); }
     }
 
     function calcularDanoStr(expressao, mult = 1) {
@@ -3913,7 +3908,7 @@
             let resultadoLog = 0; let detalhesLog = ""; let isCrit = false; let isDesastre = false; let tipoCategoriaLog = ""; let corCategoriaLog = "";
 
             if (currentRollData.isDano) {
-                let totalDano = calcularDanoStr(currentRollData.expressao); let corCataroria = "#8b0000"; let categoria = "DANO (MESTRE)";
+                let totalDano = Number.isFinite(currentRollData.totalDanoRolado) ? currentRollData.totalDanoRolado : calcularDanoStr(currentRollData.expressao); let corCataroria = "#8b0000"; let categoria = "DANO (MESTRE)";
                 resultadoLog = totalDano; detalhesLog = `(Rolagem: ${currentRollData.expressao})`; tipoCategoriaLog = categoria; corCategoriaLog = corCataroria;
 
                 box.style.borderColor = corCataroria;
@@ -3924,7 +3919,7 @@
                 
                 let detalhesBR = (detalhesLog || "").replace(/\n/g, '<br>');
 
-                finalHtml = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalDano}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><div style="max-height: 30vh; overflow-y: auto; padding: 0 10px; text-align: left;"><span class="pop-detalhes" style="font-weight: normal; font-size: 0.95rem; color: #333; line-height: 1.4; word-wrap: break-word; word-break: break-word;">${detalhesBR}</span></div><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
+                finalHtml = `<div class="elkarioz-dice-wrap"><canvas class="elkarioz-dice-canvas" width="840" height="340" aria-label="Dados de dano"></canvas></div><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalDano}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><div style="max-height: 30vh; overflow-y: auto; padding: 0 10px; text-align: left;"><span class="pop-detalhes" style="font-weight: normal; font-size: 0.95rem; color: #333; line-height: 1.4; word-wrap: break-word; word-break: break-word;">${detalhesBR}</span></div><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
             } else {
                 let dadoReal = Math.floor(Math.random() * 20) + 1; let bonus = currentRollData.bonus; let totalSoma = dadoReal + bonus;
                 let categoria = "NORMAL", corCataroria = "#2e7d32"; let extraCritHtml = ""; 
@@ -3971,8 +3966,15 @@
             text.innerHTML = finalHtml;
             const elkDice = text.querySelector(".elkarioz-dice-canvas");
             if (elkDice && window.OLDice) {
-                box.classList.add("elkarioz-dice-pending");
-                window.OLDice.playDamage(elkDice, [{ sides: 20, value: Number(elkDice.dataset.value) }], () => box.classList.remove("elkarioz-dice-pending"));
+                const diceToAnimate = currentRollData.isDano
+                    ? (currentRollData.dadosRolados || [])
+                    : [{ sides: 20, value: Number(elkDice.dataset.value) }];
+                if (window.OLDice.validDamageDice(diceToAnimate)) {
+                    box.classList.add("elkarioz-dice-pending");
+                    window.OLDice.playDamage(elkDice, diceToAnimate, () => box.classList.remove("elkarioz-dice-pending"));
+                } else {
+                    elkDice.closest(".elkarioz-dice-wrap")?.remove();
+                }
             }
             overlay.onclick = closeDiceRoll; box.onclick = closeDiceRoll;
         } catch(e) {
