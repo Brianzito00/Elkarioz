@@ -544,3 +544,19 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   line-height: 1.4 !important;
   letter-spacing: .02em;
 }
+
+
+/* CONTRASTE DOS BOTOES DE ATAQUE DO ESCUDO DO MESTRE */
+.painel-mestre .monstro-ataque-acoes .btn-atq-monstro {
+  background: #526631 !important;
+  background-color: #526631 !important;
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  border: 1px solid #34451f !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+  filter: none !important;
+}
+.painel-mestre .monstro-ataque-acoes .btn-atq-monstro:hover {
+  background: #657d41 !important;
+}
