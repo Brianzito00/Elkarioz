@@ -521,3 +521,32 @@ body, .ficha-container, .conteudo-principal, .sidebar-direita,
     justify-self: start;
   }
 }
+
+
+/* CONTRASTE DOS BOTOES DE ATAQUE E DANO — Elkarioz */
+.ficha-container .arma-equipada-botoes .btn-atq,
+.ficha-container button.btn-atq {
+  background: #8f2925 !important;
+  background-color: #8f2925 !important;
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  border: 1px solid #5c211d !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+  filter: none !important;
+}
+.ficha-container .arma-equipada-botoes .box-dano,
+.ficha-container button.box-dano {
+  background: #59402f !important;
+  background-color: #59402f !important;
+  color: #fffaf0 !important;
+  -webkit-text-fill-color: #fffaf0 !important;
+  border: 1px solid #38271f !important;
+  opacity: 1 !important;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35) !important;
+  filter: none !important;
+}
+.ficha-container .arma-equipada-botoes .btn-atq:hover,
+.ficha-container button.btn-atq:hover { background: #a93630 !important; }
+.ficha-container .arma-equipada-botoes .box-dano:hover,
+.ficha-container button.box-dano:hover { background: #70513b !important; }
