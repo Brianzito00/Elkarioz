@@ -1,25 +1,65 @@
-/* Rolagem 3D Elkarioz — pergaminho, vinho e oliva */
+/* Rolagem 3D Elkarioz — o dado ocupa o popup inteiro antes do resultado */
+#dice-result-container{
+  box-sizing:border-box !important;
+  width:min(440px,90vw) !important;
+  min-width:0 !important;
+  min-height:340px !important;
+  padding:24px 28px !important;
+  overflow:hidden !important;
+  border:2px solid #b69a7e !important;
+  border-radius:22px !important;
+  background:radial-gradient(ellipse at 50% 38%,#fff9eb 0%,#f1e3ca 72%,#e4d0b1 100%) !important;
+  box-shadow:0 24px 70px rgba(28,17,12,.48),inset 0 1px 0 rgba(255,255,255,.85) !important;
+}
 #dice-result-container .elkarioz-dice-wrap{
-  width:min(100%,420px); min-height:156px; margin:4px auto 12px;
-  display:grid; place-items:center; overflow:hidden;
-  border:1px solid #b69a7e; border-radius:12px;
-  background:radial-gradient(ellipse at 50% 42%,#f8edda 0%,#ead8bb 62%,#dfc7a5 100%);
-  box-shadow:inset 0 2px 12px rgba(75,37,32,.12),0 5px 14px rgba(75,37,32,.10);
+  box-sizing:border-box;
+  width:calc(100% + 56px);
+  min-height:286px;
+  height:286px;
+  margin:-24px -28px 18px;
+  padding:12px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:0;
+  border-radius:20px;
+  background:transparent;
+  box-shadow:none;
+  transition:opacity .35s ease,transform .35s ease;
 }
 #dice-result-container .elkarioz-dice-canvas{
-  display:block; width:min(100%,390px); height:auto; min-height:150px;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  min-height:0;
+  object-fit:contain;
 }
+#dice-result-container.elkarioz-dice-pending .pop-pericia-nome,
 #dice-result-container.elkarioz-dice-pending .pop-total,
 #dice-result-container.elkarioz-dice-pending .pop-categoria-badge,
 #dice-result-container.elkarioz-dice-pending .pop-detalhes,
-#dice-result-container.elkarioz-dice-pending .pop-hint{
-  opacity:0; transform:translateY(5px);
+#dice-result-container.elkarioz-dice-pending .pop-hint,
+#dice-result-container.elkarioz-dice-pending .pop-categoria-badge + br,
+#dice-result-container.elkarioz-dice-pending .elkarioz-extra-crit{
+  opacity:0 !important;
+  transform:translateY(8px);
+  pointer-events:none;
 }
+#dice-result-container.elkarioz-dice-pending .elkarioz-dice-wrap{
+  margin-bottom:0;
+}
+#dice-result-container .pop-pericia-nome,
 #dice-result-container .pop-total,
 #dice-result-container .pop-categoria-badge,
 #dice-result-container .pop-detalhes,
-#dice-result-container .pop-hint{transition:opacity .35s ease,transform .35s ease}
+#dice-result-container .pop-hint{
+  transition:opacity .4s ease,transform .4s ease;
+}
+@media(max-width:480px){
+  #dice-result-container{width:90vw !important;min-height:300px !important;padding:18px !important;}
+  #dice-result-container .elkarioz-dice-wrap{width:calc(100% + 36px);height:250px;min-height:250px;margin:-18px -18px 14px;}
+}
 @media(prefers-reduced-motion:reduce){
-  #dice-result-container .pop-total,#dice-result-container .pop-categoria-badge,
-  #dice-result-container .pop-detalhes,#dice-result-container .pop-hint{transition:none}
+  #dice-result-container *{transition:none !important;}
 }
