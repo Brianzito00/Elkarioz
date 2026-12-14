@@ -297,3 +297,27 @@
 #tab-mundo .catalogo-equip-custom{grid-column:1/-1}
 #tab-mundo .catalogo-equip-vazio{grid-column:1/-1;padding:42px 20px;text-align:center;color:#765b50;border:1px dashed #b69a83;border-radius:12px;font:700 .82rem 'Roboto',sans-serif}
 @media(max-width:760px){#tab-mundo .arsenal-catalogo-filtros{grid-template-columns:1fr}}
+
+
+/* Botão de acesso e janela independente do catálogo do mestre */
+#tab-mundo .arsenal-header-acoes{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#tab-mundo .arsenal-btn-catalogo{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 16px;border:1px solid #526631;border-radius:9px;background:#efe3d1;color:#526631;font:900 .73rem 'Roboto',sans-serif;letter-spacing:.045em;cursor:pointer;box-shadow:0 2px 6px rgba(67,49,34,.08);transition:background .18s,color .18s,transform .18s}
+#tab-mundo .arsenal-btn-catalogo:hover{background:#526631;color:#fff8e9;transform:translateY(-1px)}
+#arsenal-catalogo-modal[hidden]{display:none!important}
+#arsenal-catalogo-modal{position:fixed;inset:0;z-index:8500;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2vw,26px);background:rgba(24,17,13,.72);backdrop-filter:blur(5px)}
+#arsenal-catalogo-modal .arsenal-catalogo-modal-conteudo{display:flex;flex-direction:column;width:min(1180px,96vw);height:min(900px,94vh);min-height:0;overflow:hidden;border:1px solid #b89d85;border-radius:17px;background:#f4e8d5;box-shadow:0 24px 80px rgba(0,0,0,.42)}
+#arsenal-catalogo-modal .arsenal-catalogo-modal-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;border-bottom:1px solid #c6ab91;background:linear-gradient(120deg,#f6ead7,#ead8bd)}
+#arsenal-catalogo-modal .arsenal-catalogo-modal-header h2{margin:4px 0;color:#4b2520;font:900 1.15rem 'Cinzel',serif;letter-spacing:.04em}
+#arsenal-catalogo-modal .arsenal-catalogo-modal-header p{margin:0;color:#765b50;font:500 .75rem 'Roboto',sans-serif}
+#arsenal-catalogo-modal .arsenal-catalogo-fechar{flex:0 0 42px;width:42px;height:42px;border:1px solid #b89d85;border-radius:50%;background:#f9f0e1;color:#6a342b;font:400 1.8rem/1 'Roboto',sans-serif;cursor:pointer}
+#arsenal-catalogo-modal .arsenal-catalogo-fechar:hover{background:#6a342b;color:#fff8e9}
+#arsenal-catalogo-modal #arsenal-catalogo{display:flex!important;flex:1;min-height:0;overflow:auto;margin:0;padding:18px 22px 24px}
+#arsenal-catalogo-modal .arsenal-catalogo-barra{position:sticky;top:0;z-index:2;background:#f4e8d5}
+@media(max-width:640px){
+ #tab-mundo .arsenal-header-acoes{width:100%}
+ #tab-mundo .arsenal-header-acoes button{flex:1}
+ #arsenal-catalogo-modal{padding:7px}
+ #arsenal-catalogo-modal .arsenal-catalogo-modal-conteudo{width:100%;height:96vh;border-radius:12px}
+ #arsenal-catalogo-modal .arsenal-catalogo-modal-header{padding:13px}
+ #arsenal-catalogo-modal #arsenal-catalogo{padding:13px}
+}
