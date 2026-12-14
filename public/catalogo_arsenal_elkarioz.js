@@ -161,43 +161,74 @@
     }
   }
 
+  let tipoCatalogoArsenal = 'todos';
+
+  function filtrarTipoCatalogoArsenal(tipo) {
+    tipoCatalogoArsenal = tipo || 'todos';
+    document.querySelectorAll('#arsenal-catalogo .arsenal-catalogo-tab').forEach(btn => {
+      const ativo = btn.dataset.arsenalTipo === tipoCatalogoArsenal;
+      btn.classList.toggle('ativo', ativo);
+      btn.setAttribute('aria-pressed', String(ativo));
+    });
+    renderizarCatalogoArsenal();
+  }
+
   function renderizarCatalogoArsenal() {
     const grid = byId('arsenal-catalogo-grid');
     if (!grid) return;
     const busca = normalizar(byId('arsenal-catalogo-busca')?.value.trim());
-    const tipo = byId('arsenal-catalogo-tipo')?.value || 'todos';
     const grupo = byId('arsenal-catalogo-grupo')?.value || 'todos';
     const resultados = modelos.map((item, i) => ({...item, i})).filter(item =>
-      (tipo === 'todos' || item.tipo === tipo) &&
+      (tipoCatalogoArsenal === 'todos' || item.tipo === tipoCatalogoArsenal) &&
       (grupo === 'todos' || item.grupo === grupo) &&
-      (!busca || normalizar([item.nome,item.grupo,item.tipo,item.desc,item.dano,item.tipoDano].join(' ')).includes(busca))
+      (!busca || normalizar([item.nome,item.grupo,item.tipo,item.desc,item.dano,item.crit,item.tipoDano,item.alcance].join(' ')).includes(busca))
     );
     const count = byId('arsenal-catalogo-contador');
-    if (count) count.textContent = resultados.length + ' de ' + modelos.length + ' modelos';
+    if (count) count.textContent = resultados.length + ' de ' + modelos.length + ' equipamentos';
+    grid.replaceChildren();
     if (!resultados.length) {
-      grid.innerHTML = '<div class="catalogo-equip-vazio">Nenhum equipamento corresponde aos filtros. Experimente outra busca.</div>';
+      const empty = document.createElement('div');
+      empty.className = 'catalogo-equip-vazio';
+      empty.textContent = 'Nenhum equipamento corresponde à busca. Experimente outro filtro ou termo.';
+      grid.append(empty);
       return;
     }
-    grid.innerHTML = resultados.map(item => {
-      const icone = item.tipo === 'corpo' ? '⚔️' : item.tipo === 'dist' ? '🏹' : item.grupo === 'Proteções' ? '🛡️' : item.grupo === 'Consumíveis' || item.grupo === 'Alquimia' ? '🧪' : '🎒';
-      const stats = [
-        item.dano ? '<span>Dano ' + escapar(item.dano) + '</span>' : '',
-        item.dano ? '<span>Crit. ' + escapar(item.crit) + '</span>' : '',
-        item.peso !== undefined ? '<span>Peso sugerido ' + escapar(item.peso) + '</span>' : ''
-      ].filter(Boolean).join('');
-      const arma = item.tipo === 'corpo' || item.tipo === 'dist';
-      return '<article class="catalogo-equip-card">' +
-          '<div class="catalogo-equip-topo"><div class="catalogo-equip-icon" aria-hidden="true">' + icone + '</div>' +
-          '<div class="catalogo-equip-identidade"><span class="catalogo-equip-grupo">' + escapar(item.grupo) + '</span><h3>' + escapar(item.nome) + '</h3></div></div>' +
-          '<div class="catalogo-equip-stats">' + stats + '</div>' +
-          '<p class="catalogo-equip-desc">' + escapar(item.desc) + '</p>' +
-          (arma ? '<div class="catalogo-equip-extra">Tipo: ' + escapar(item.tipoDano || '—') + ' · Alcance: ' + escapar(item.alcance || '—') + (item.tipo === 'dist' ? ' · Munição: ' + escapar(item.munNomeReq || '—') : '') + '</div>' : '') +
-          '<div class="catalogo-equip-acoes">' +
-          '<button type="button" class="catalogo-equip-add" onclick="adicionarDoCatalogoArsenal(' + item.i + ')">＋ ADICIONAR</button>' +
-          '<button type="button" class="catalogo-equip-send" onclick="enviarDoCatalogoArsenal(event, ' + item.i + ')">📤 ENVIAR</button>' +
-          '<button type="button" class="catalogo-equip-custom" onclick="personalizarDoCatalogoArsenal(' + item.i + ')">✎ PERSONALIZAR ANTES</button>' +
-          '</div></article>';
-    }).join('');
+    const grupos = [['corpo','Armas corpo a corpo'],['dist','Armas à distância'],['comum','Itens e proteções']];
+    grupos.forEach(([tipo,titulo]) => {
+      const itens = resultados.filter(item => item.tipo === tipo);
+      if (!itens.length) return;
+      const secao = document.createElement('section');
+      secao.className = 'arsenal-catalogo-grupo';
+      const cabecalho = document.createElement('header');
+      cabecalho.className = 'arsenal-catalogo-grupo-titulo';
+      const nome = document.createElement('h3'); nome.textContent = titulo;
+      const total = document.createElement('span'); total.textContent = String(itens.length).padStart(2,'0');
+      cabecalho.append(nome,total);
+      const cards = document.createElement('div'); cards.className = 'arsenal-catalogo-grid-grupo';
+      itens.forEach(item => {
+        const icone = item.tipo === 'corpo' ? '⚔' : item.tipo === 'dist' ? '🏹' :
+          item.grupo === 'Proteções' ? '🛡' : /alquimia|consumíveis/i.test(item.grupo) ? '⚗' : '🎒';
+        const arma = item.tipo === 'corpo' || item.tipo === 'dist';
+        const stats = arma
+          ? '<div class="catalogo-equip-stats">' +
+            '<span><small>DANO</small><strong>' + escapar(item.dano || '—') + '</strong></span>' +
+            '<span><small>CRÍTICO</small><strong>' + escapar(item.crit || '—') + '</strong></span>' +
+            '<span><small>PESO</small><strong>' + escapar(item.peso ?? '—') + '</strong></span></div>'
+          : '<div class="catalogo-equip-stats"><span><small>PESO</small><strong>' + escapar(item.peso ?? '—') + '</strong></span></div>';
+        const card = document.createElement('article');
+        card.className = 'catalogo-equip-card';
+        card.innerHTML = '<div class="catalogo-equip-imagem"><span class="catalogo-equip-icon" aria-hidden="true">' + icone + '</span><span class="catalogo-equip-grupo">' + escapar(item.grupo) + '</span></div>' +
+          '<div class="catalogo-equip-conteudo"><h4>' + escapar(item.nome) + '</h4>' + stats +
+          '<p class="catalogo-equip-desc">' + escapar(item.desc || 'Equipamento disponível para a campanha.') + '</p>' +
+          (arma ? '<div class="catalogo-equip-extra"><span>' + escapar(item.tipoDano || 'Tipo de dano não definido') + '</span><span>Alcance: ' + escapar(item.alcance || '—') + '</span>' +
+            (item.tipo === 'dist' ? '<span>Munição: ' + escapar(item.munNomeReq || '—') + '</span>' : '') + '</div>' : '') +
+          '<div class="catalogo-equip-acoes"><button type="button" class="catalogo-equip-add" onclick="adicionarDoCatalogoArsenal(' + item.i + ')">＋ ADICIONAR</button>' +
+          '<button type="button" class="catalogo-equip-send" onclick="enviarDoCatalogoArsenal(event, ' + item.i + ')">↗ ENVIAR</button>' +
+          '<button type="button" class="catalogo-equip-custom" onclick="personalizarDoCatalogoArsenal(' + item.i + ')">✎ PERSONALIZAR ANTES</button></div></div>';
+        cards.append(card);
+      });
+      secao.append(cabecalho,cards); grid.append(secao);
+    });
   }
 
   function montarItem(index) {
