@@ -263,3 +263,37 @@
   #tab-mundo .arsenal-catalogo-grid { grid-template-columns: minmax(0,1fr); }
   #tab-mundo .arsenal-catalogo-barra span { line-height: 1.4; }
 }
+
+
+/* Catálogo de equipamentos — layout inspirado no Outro Lado, mantendo as cores Elkarioz. */
+#tab-mundo .arsenal-catalogo-filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(190px,1fr);gap:12px;margin-bottom:12px}
+#tab-mundo .arsenal-catalogo-pesquisa,#tab-mundo .arsenal-catalogo-categoria{display:flex;flex-direction:column;gap:6px;color:#765b50;font:900 .63rem 'Roboto',sans-serif;letter-spacing:.07em;text-transform:uppercase}
+#tab-mundo .arsenal-catalogo-pesquisa input,#tab-mundo .arsenal-catalogo-categoria select{min-height:44px;padding:10px 13px;border:1px solid #b89d85;border-radius:9px;background:#fffbf4;color:#38261f;font:600 .84rem 'Roboto',sans-serif}
+#tab-mundo .arsenal-catalogo-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px;padding:6px;border:1px solid #c6ab91;border-radius:11px;background:#efe3d1}
+#tab-mundo .arsenal-catalogo-tab{min-height:36px;padding:8px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#5b3d30;font:900 .68rem 'Roboto',sans-serif;cursor:pointer}
+#tab-mundo .arsenal-catalogo-tab:hover{background:#f9f0e1}
+#tab-mundo .arsenal-catalogo-tab.ativo{color:#fff8e9;background:#526631;border-color:#40532e;box-shadow:0 3px 8px rgba(82,102,49,.16)}
+#tab-mundo .arsenal-catalogo-grupo{margin:0 0 19px}
+#tab-mundo .arsenal-catalogo-grupo-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:0 2px 8px;border-bottom:1px solid #c4a58a}
+#tab-mundo .arsenal-catalogo-grupo-titulo h3{margin:0;color:#4b2520;font:900 .9rem 'Cinzel',serif}
+#tab-mundo .arsenal-catalogo-grupo-titulo span{min-width:28px;padding:3px 8px;border-radius:99px;background:#e7d9c2;color:#526631;text-align:center;font:900 .65rem 'Roboto',sans-serif}
+#tab-mundo .arsenal-catalogo-grid-grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));align-items:stretch;gap:13px}
+#tab-mundo .catalogo-equip-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:0;border:1px solid #c6ab91;border-top:3px solid #825344;border-radius:12px;background:#fffbf4;box-shadow:0 4px 12px rgba(87,58,43,.08);transition:transform .18s,border-color .18s,box-shadow .18s}
+#tab-mundo .catalogo-equip-card:hover{transform:translateY(-2px);border-color:#8a9c6b;box-shadow:0 8px 18px rgba(87,58,43,.13)}
+#tab-mundo .catalogo-equip-imagem{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border-bottom:1px solid #d6c2aa;background:linear-gradient(135deg,#f1e5d3,#e9dac3)}
+#tab-mundo .catalogo-equip-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid #c8b39a;border-radius:12px;background:#e5d5bf;color:#744b39;font-size:1.75rem}
+#tab-mundo .catalogo-equip-imagem .catalogo-equip-grupo{color:#657b43;font:900 .61rem 'Roboto',sans-serif;letter-spacing:.06em;text-align:right;text-transform:uppercase}
+#tab-mundo .catalogo-equip-conteudo{display:flex;flex:1;flex-direction:column;padding:13px;min-width:0}
+#tab-mundo .catalogo-equip-conteudo h4{margin:0 0 10px;color:#4b2520;font:900 .9rem 'Cinzel',serif;overflow-wrap:anywhere}
+#tab-mundo .catalogo-equip-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+#tab-mundo .catalogo-equip-stats span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:7px 4px;border:1px solid #c7b6a3;border-radius:7px;background:#f5eada;color:#5a4135;text-align:center}
+#tab-mundo .catalogo-equip-stats small{color:#806957;font:900 .52rem 'Roboto',sans-serif;letter-spacing:.05em}
+#tab-mundo .catalogo-equip-stats strong{color:#4b2520;font:900 .76rem 'Roboto',sans-serif;overflow-wrap:anywhere}
+#tab-mundo .catalogo-equip-desc{flex:1;margin:7px 0 10px;color:#665145;font:500 .74rem/1.5 'Roboto',sans-serif;overflow-wrap:anywhere}
+#tab-mundo .catalogo-equip-extra{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 11px}
+#tab-mundo .catalogo-equip-extra span{padding:4px 7px;border:1px solid #c7b6a3;border-radius:6px;background:#efe3d1;color:#665145;font:700 .61rem 'Roboto',sans-serif}
+#tab-mundo .catalogo-equip-acoes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+#tab-mundo .catalogo-equip-acoes button{min-height:37px;padding:7px 8px;border-radius:8px;cursor:pointer;font:900 .64rem 'Roboto',sans-serif}
+#tab-mundo .catalogo-equip-custom{grid-column:1/-1}
+#tab-mundo .catalogo-equip-vazio{grid-column:1/-1;padding:42px 20px;text-align:center;color:#765b50;border:1px dashed #b69a83;border-radius:12px;font:700 .82rem 'Roboto',sans-serif}
+@media(max-width:760px){#tab-mundo .arsenal-catalogo-filtros{grid-template-columns:1fr}}
