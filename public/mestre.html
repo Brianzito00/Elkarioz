@@ -3864,29 +3864,21 @@
 
     function iniciarGiroDado(nomeDisplay, bonusDisplay, borderColor, isCalcDano = false) {
         try {
-            const box = document.getElementById('dice-result-container'); const text = document.getElementById('dice-text'); const overlay = document.getElementById('dice-overlay-click');
-            box.style.display = 'flex'; overlay.style.display = 'block'; box.classList.remove('dice-pop-out'); void box.offsetWidth; 
-            box.classList.add('dice-pop-active'); box.style.borderColor = borderColor; box.style.animation = 'diceSpreadEffect 0.6s ease-out forwards';
-
-            let frames = 0;
-            animacaoGiro = setInterval(() => {
-                try {
-                    let tempDado = Math.floor(Math.random() * 20) + 1;
-                    let displayNum = isCalcDano ? tempDado : tempDado + bonusDisplay;
-                    let hint = isCalcDano ? "Calculando Dano..." : "Sorteando...";
-                    text.innerHTML = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nomeDisplay}</span><span class="pop-total" style="color: #bbb;">${displayNum}</span><small class="pop-hint">${hint}</small>`;
-
-                    if (++frames >= 12) { 
-                        clearInterval(animacaoGiro);
-                        mostrarResultadoFinal();
-                    }
-                } catch(e) {
-                    clearInterval(animacaoGiro);
-                    closeDiceRoll();
-                }
-            }, 50);
-            
-            overlay.onclick = handleDiceClick; box.onclick = handleDiceClick;
+            // Remove a antiga animação textual "Sorteando...".
+            // O resultado é calculado uma única vez e a animação 3D do
+            // Elkarioz acontece no canvas exibido junto ao resultado.
+            clearInterval(animacaoGiro);
+            const box = document.getElementById('dice-result-container');
+            const overlay = document.getElementById('dice-overlay-click');
+            box.style.display = 'flex';
+            overlay.style.display = 'block';
+            box.classList.remove('dice-pop-out');
+            box.classList.add('dice-pop-active');
+            box.style.borderColor = borderColor;
+            box.style.animation = 'diceSpreadEffect 0.6s ease-out forwards';
+            overlay.onclick = handleDiceClick;
+            box.onclick = handleDiceClick;
+            mostrarResultadoFinal();
         } catch(e) {
             console.error(e);
             closeDiceRoll();
