@@ -1820,6 +1820,9 @@
     <link rel="stylesheet" href="locais-mestre.css">
     <link rel="stylesheet" href="monstros-overlay.css">
     <link rel="stylesheet" href="catalogo_ameacas_elkarioz.css">
+    <link rel="stylesheet" href="dice-elkarioz.css?v=1">
+    <script src="d10-elkarioz.js?v=1"></script>
+
 </head>
 <body>
 
@@ -3970,10 +3973,16 @@
                 
                 let detalhesBR = (detalhesLog || "").replace(/\n/g, '<br>');
 
-                finalHtml = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalSoma}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><div style="max-height: 30vh; overflow-y: auto; padding: 0 10px; text-align: left;"><span class="pop-detalhes" style="font-weight: normal; font-size: 0.95rem; color: #333; line-height: 1.4; word-wrap: break-word; word-break: break-word;">${detalhesBR}</span></div>${extraCritHtml}<br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
+                finalHtml = `<div class="elkarioz-dice-wrap"><canvas class="elkarioz-dice-canvas" width="840" height="340" data-value="${dadoReal}" aria-label="Dado de vinte faces mostrando ${dadoReal}"></canvas></div><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalSoma}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><div style="max-height: 30vh; overflow-y: auto; padding: 0 10px; text-align: left;"><span class="pop-detalhes" style="font-weight: normal; font-size: 0.95rem; color: #333; line-height: 1.4; word-wrap: break-word; word-break: break-word;">${detalhesBR}</span></div>${extraCritHtml}<br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
             }
 
-            text.innerHTML = finalHtml; overlay.onclick = closeDiceRoll; box.onclick = closeDiceRoll;
+            text.innerHTML = finalHtml;
+            const elkDice = text.querySelector(".elkarioz-dice-canvas");
+            if (elkDice && window.OLDice) {
+                box.classList.add("elkarioz-dice-pending");
+                window.OLDice.playDamage(elkDice, [{ sides: 20, value: Number(elkDice.dataset.value) }], () => box.classList.remove("elkarioz-dice-pending"));
+            }
+            overlay.onclick = closeDiceRoll; box.onclick = closeDiceRoll;
         } catch(e) {
             console.error("DICE ERROR:", e);
             closeDiceRoll();
