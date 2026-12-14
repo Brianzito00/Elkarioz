@@ -6213,66 +6213,41 @@
 
     function iniciarGiroDado(nomeDisplay, bonusDisplay, borderColor, isCalcDano = false) {
         diceState = 1;
-        const box = document.getElementById('dice-result-container'); 
+        const box = document.getElementById('dice-result-container');
         const overlay = document.getElementById('dice-overlay-click');
-        
-        box.style.display = 'flex'; 
-        overlay.style.display = 'block'; 
-        box.classList.remove('dice-pop-out'); 
-        box.classList.add('dice-pop-active'); 
-        box.style.borderColor = borderColor; 
-        
-        let expressao = "1d20";
-        if (isCalcDano) {
-            expressao = currentRollData.expressao || "1d6";
+        box.style.display = 'flex'; overlay.style.display = 'block';
+        box.classList.remove('dice-pop-out'); box.classList.add('dice-pop-active');
+        box.style.borderColor = borderColor;
+        if (isCalcDano && currentRollData.isDano) {
+            const rolled = rolarExpressaoComDados(currentRollData.expressao);
+            if (rolled) { currentRollData.totalDanoRolado = rolled.total; currentRollData.dadosRolados = rolled.dados; }
+            box.style.opacity = '1'; box.style.zIndex = '9999'; overlay.style.zIndex = '9998';
+            mostrarResultadoFinal();
+            return;
         }
-
+        let expressao = "1d20";
         if (window.diceBoxReady) {
-            // Oculta a caixa 2D temporariamente para ver os dados 3D na tela
-            box.style.opacity = '0';
-            overlay.style.zIndex = "3999";
-            
+            box.style.opacity = '0'; overlay.style.zIndex = "3999";
             let fallbackAcionado = false;
             let fallbackTimer = setTimeout(() => {
                 fallbackAcionado = true;
-                animacaoFallback(nomeDisplay, bonusDisplay, borderColor, isCalcDano);
-            }, 4000); // 4 segundos de tolerância para o 3D não travar a mesa
-
+                animacaoFallback(nomeDisplay, bonusDisplay, borderColor, false);
+            }, 4000);
             window.diceBox.roll(expressao).then((results) => {
                 if (fallbackAcionado) return;
                 clearTimeout(fallbackTimer);
-                
-                if (!isCalcDano) {
-                    let rawDice = 10;
-                    if(results[0] && results[0].rolls && results[0].rolls.length > 0){
-                        rawDice = results[0].rolls[0].value;
-                    } else if(results[0]) {
-                        rawDice = results[0].value;
-                    }
-                    currentRollData.valorFisico = rawDice;
-                    currentRollData.isFisico = true;
-                } else {
-                    let totalDanoFinal = 0;
-                    results.forEach(g => totalDanoFinal += g.value);
-                    currentRollData.valorFisico = totalDanoFinal;
-                    currentRollData.isFisico = true;
-                }
-
-                setTimeout(() => {
-                    box.style.opacity = '1';
-                    box.style.zIndex = "9999"; 
-                    overlay.style.zIndex = "9998";
-                    mostrarResultadoFinal();
-                }, 800);
-
-            }).catch(e => {
+                let rawDice = 10;
+                if(results[0] && results[0].rolls && results[0].rolls.length > 0) rawDice = results[0].rolls[0].value;
+                else if(results[0]) rawDice = results[0].value;
+                currentRollData.valorFisico = rawDice; currentRollData.isFisico = true;
+                box.style.opacity = '1'; box.style.zIndex = "9999"; overlay.style.zIndex = "9998";
+                mostrarResultadoFinal();
+            }).catch(() => {
                 if (fallbackAcionado) return;
                 clearTimeout(fallbackTimer);
-                animacaoFallback(nomeDisplay, bonusDisplay, borderColor, isCalcDano);
+                animacaoFallback(nomeDisplay, bonusDisplay, borderColor, false);
             });
-        } else {
-            animacaoFallback(nomeDisplay, bonusDisplay, borderColor, isCalcDano);
-        }
+        } else animacaoFallback(nomeDisplay, bonusDisplay, borderColor, false);
     }
 
     function animacaoFallback(nomeDisplay, bonusDisplay, borderColor, isCalcDano) {
@@ -6287,6 +6262,33 @@
         box.style.zIndex = '9999';
         overlay.style.zIndex = '9998';
         mostrarResultadoFinal();
+    }
+
+    function rolarExpressaoComDados(expressao, multiplicador = 1) {
+        const texto = String(expressao || '').toLowerCase().replace(/\s+/g, '');
+        if (!texto || texto === '-') return { total: 0, dados: [] };
+        const tokens = texto.match(/[+-]?(?:\d*d\d+|\d+)/g) || [];
+        if (tokens.join('') !== texto) return null;
+        let total = 0;
+        const dados = [];
+        for (const token of tokens) {
+            const sinal = token.startsWith('-') ? -1 : 1;
+            const limpo = token.replace(/^[+-]/, '');
+            const dado = limpo.match(/^(\d*)d(\d+)$/);
+            if (dado) {
+                const quantidade = Math.min(200, (parseInt(dado[1], 10) || 1) * multiplicador);
+                const lados = parseInt(dado[2], 10);
+                if (!Number.isInteger(lados) || lados < 2 || lados > 1000) return null;
+                for (let i = 0; i < quantidade; i++) {
+                    const valor = Math.floor(Math.random() * lados) + 1;
+                    dados.push({ sides: lados, value: valor, sign: sinal });
+                    total += sinal * valor;
+                }
+            } else {
+                total += sinal * parseInt(limpo, 10);
+            }
+        }
+        return { total, dados };
     }
 
     function calcularDanoStr(expressao, mult = 1) {
@@ -6342,7 +6344,7 @@
             let corCategoriaLog = "";
 
             if (currentRollData.isDano) {
-                let totalDano = currentRollData.isFisico ? currentRollData.valorFisico : calcularDanoStr(currentRollData.expressao); 
+                let totalDano = Number.isFinite(currentRollData.totalDanoRolado) ? currentRollData.totalDanoRolado : (currentRollData.isFisico ? currentRollData.valorFisico : calcularDanoStr(currentRollData.expressao)); 
                 let corCataroria = "#8b0000"; 
                 let categoria = "DANO";
                 
@@ -6363,7 +6365,7 @@
                 
                 box.style.animation = `diceSpreadEffect 0.6s ease-out forwards, diceGlowPulse${safeCat} 2s infinite 0.5s`;
                 
-                finalHtml = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalDano}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><span class="pop-detalhes">${detalhesLog}</span><br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
+                finalHtml = `<div class="elkarioz-dice-wrap"><canvas class="elkarioz-dice-canvas" width="840" height="340" aria-label="Dados de dano"></canvas></div><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalDano}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><span class="pop-detalhes">${detalhesLog}</span><br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
             
             } else {
                 
@@ -6432,8 +6434,15 @@
             text.innerHTML = finalHtml;
             const elkDice = text.querySelector(".elkarioz-dice-canvas");
             if (elkDice && window.OLDice) {
-                box.classList.add("elkarioz-dice-pending");
-                window.OLDice.playDamage(elkDice, [{ sides: 20, value: Number(elkDice.dataset.value) }], () => box.classList.remove("elkarioz-dice-pending"));
+                const diceToAnimate = currentRollData.isDano
+                    ? (currentRollData.dadosRolados || [])
+                    : [{ sides: 20, value: Number(elkDice.dataset.value) }];
+                if (window.OLDice.validDamageDice(diceToAnimate)) {
+                    box.classList.add("elkarioz-dice-pending");
+                    window.OLDice.playDamage(elkDice, diceToAnimate, () => box.classList.remove("elkarioz-dice-pending"));
+                } else {
+                    elkDice.closest(".elkarioz-dice-wrap")?.remove();
+                }
             }
             
             overlay.onclick = handleDiceClick; 
