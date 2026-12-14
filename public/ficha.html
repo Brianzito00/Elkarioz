@@ -2142,6 +2142,9 @@
     <!-- Paleta pergaminho: tema visual separado, sem mudanças nas mecânicas -->
     <link rel="stylesheet" href="tema_pergaminho_elkarioz.css">
     <link rel="stylesheet" href="overlay-retrato-ficha.css">
+    <link rel="stylesheet" href="dice-elkarioz.css?v=1">
+    <script src="d10-elkarioz.js?v=1"></script>
+
 </head>
 <body>
 
@@ -6423,7 +6426,7 @@
                 
                 box.style.animation = `diceSpreadEffect 0.6s ease-out forwards, diceGlowPulse${safeCat} 2s infinite 0.5s`;
                 
-                finalHtml = `<img src="${DADO_IMG_URL}" class="pop-dado-img"><br><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalSoma}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><span class="pop-detalhes">${detalhesLog}</span>${extraCritHtml}<br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
+                finalHtml = `<div class="elkarioz-dice-wrap"><canvas class="elkarioz-dice-canvas" width="840" height="340" data-value="${dadoReal}" aria-label="Dado de vinte faces mostrando ${dadoReal}"></canvas></div><span class="pop-pericia-nome">${nome}</span><span class="pop-total" style="color: ${corCataroria};">${totalSoma}</span><div class="pop-categoria-badge" style="background-color: ${corCataroria};">${categoria}</div><br><span class="pop-detalhes">${detalhesLog}</span>${extraCritHtml}<br><small class="pop-hint" style="color:#555;">Clique na tela para fechar</small>`;
             }
 
             let meuNome = document.getElementById('char-name-input').value.trim() || 'Desconhecido';
@@ -6438,6 +6441,11 @@
             }
 
             text.innerHTML = finalHtml;
+            const elkDice = text.querySelector(".elkarioz-dice-canvas");
+            if (elkDice && window.OLDice) {
+                box.classList.add("elkarioz-dice-pending");
+                window.OLDice.playDamage(elkDice, [{ sides: 20, value: Number(elkDice.dataset.value) }], () => box.classList.remove("elkarioz-dice-pending"));
+            }
             
             overlay.onclick = handleDiceClick; 
             box.onclick = handleDiceClick;
