@@ -141,25 +141,30 @@
   }
 
   function trocarVisaoArsenal(visao) {
-    const catalogo = visao === 'catalogo';
-    const painel = byId('arsenal-catalogo');
-    if (!painel) return;
-    painel.hidden = !catalogo;
-    document.querySelectorAll('#tab-mundo .arsenal-bloco-salvos').forEach(el => { el.hidden = catalogo; });
-    const bSalvos = byId('arsenal-view-salvos');
-    const bCatalogo = byId('arsenal-view-catalogo');
-    [ [bSalvos, !catalogo], [bCatalogo, catalogo] ].forEach(([el, active]) => {
-      if (!el) return;
-      el.classList.toggle('ativo', active);
-      el.setAttribute('aria-pressed', String(active));
-    });
-    if (catalogo) {
-      atualizarCategorias();
-      renderizarCatalogoArsenal();
-    } else {
-      if (typeof renderizarArsenal === 'function') renderizarArsenal();
-    }
+    if (visao !== 'catalogo') return;
+    const modal = byId('arsenal-catalogo-modal');
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add('arsenal-catalogo-aberto');
+    atualizarCategorias();
+    renderizarCatalogoArsenal();
+    requestAnimationFrame(() => byId('arsenal-catalogo-busca')?.focus());
   }
+
+  function fecharCatalogoArsenal() {
+    const modal = byId('arsenal-catalogo-modal');
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('arsenal-catalogo-aberto');
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !byId('arsenal-catalogo-modal')?.hidden) fecharCatalogoArsenal();
+  });
+
+  document.addEventListener('click', event => {
+    if (event.target?.id === 'arsenal-catalogo-modal') fecharCatalogoArsenal();
+  });
 
   let tipoCatalogoArsenal = 'todos';
 
@@ -324,6 +329,7 @@
 
   // Exposição pública apenas para botões do template HTML.
   window.trocarVisaoArsenal = trocarVisaoArsenal;
+  window.fecharCatalogoArsenal = fecharCatalogoArsenal;
   window.renderizarCatalogoArsenal = renderizarCatalogoArsenal;
   window.adicionarDoCatalogoArsenal = adicionarDoCatalogoArsenal;
   window.enviarDoCatalogoArsenal = enviarDoCatalogoArsenal;
