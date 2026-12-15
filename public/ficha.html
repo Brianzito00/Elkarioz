@@ -2139,6 +2139,20 @@
         }
 
 body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entrar-label{display:none!important}
+        #toast-container .toast-entry {
+            background: linear-gradient(145deg,#fffaf0,#f0e3ca) !important;
+            color:#3e2723 !important;
+            border:1px solid #b99b70 !important;
+            border-left:7px solid var(--toast-roll-color,#c69a45) !important;
+            border-radius:14px !important;
+            padding:14px 16px !important;
+            box-shadow:0 10px 28px rgba(48,29,13,.28) !important;
+        }
+        #toast-container .toast-entry .log-player-name { color:#3e2723 !important; font:800 1rem 'Lora',serif !important; }
+        #toast-container .toast-entry .log-category { color:var(--toast-roll-color,#c69a45) !important; font:900 .82rem 'Cinzel',serif !important; }
+        #toast-container .toast-entry .log-roll-name { color:#5c3a21 !important; font:900 .95rem 'Cinzel',serif !important; text-transform:uppercase; border-bottom:1px dashed rgba(0,0,0,.14); padding-bottom:6px; }
+        #toast-container .toast-entry .log-result { text-shadow:none !important; filter:none !important; font-family:'Cinzel',serif !important; }
+        #toast-container .toast-entry .log-details { color:#444 !important; font:normal .8rem 'Roboto',sans-serif !important; }
 </style>
     <!-- Paleta pergaminho: tema visual separado, sem mudanças nas mecânicas -->
     <link rel="stylesheet" href="tema_pergaminho_elkarioz.css">
@@ -3246,8 +3260,10 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
                 if (dadosDoBanco) carregarDadosNaTela(dadosDoBanco);
                 else document.getElementById('char-name-input').value = 'Ficha não encontrada';
                 iniciarSistemas('');
-                document.querySelectorAll('input,textarea,select').forEach(el => el.disabled = true);
-                document.querySelectorAll('button').forEach(el => { if (!el.classList.contains('tab-btn')) el.disabled = true; });
+                // O Mestre pode editar a ficha original por esta janela.
+                // O salvamento automático envia as alterações ao banco e ao jogador.
+                const uidField = document.getElementById('uid-input');
+                if (uidField) uidField.readOnly = true;
             });
             return;
         }
@@ -3384,7 +3400,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         try {
             if (j.idUnico && /^\d{4}$/.test(String(j.idUnico).trim())) {
                 idUnicoFicha = String(j.idUnico).trim();
-                localStorage.setItem('rpg_id_ficha', idUnicoFicha);
+                if (!modoVisualizacaoMestre) localStorage.setItem('rpg_id_ficha', idUnicoFicha);
             }
             j.idUnico = idUnicoFicha;
             j.idJogador = idUnicoFicha;
@@ -3500,7 +3516,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             mundoRecebido: fichaDados.mundoRecebido || []
         };
         
-        localStorage.setItem('rpgFichaLocal', JSON.stringify(dadosParaSalvar));
+        if (!modoVisualizacaoMestre) localStorage.setItem('rpgFichaLocal', JSON.stringify(dadosParaSalvar));
 
         if (typeof socket !== 'undefined' && socket.emit) {
             socket.emit('salvar_ficha_db', dadosParaSalvar);
@@ -3577,6 +3593,11 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     }
 
     // === SOCKET.IO EVENTOS ===
+    socket.on('ficha_atualizada', payload => {
+        if (modoVisualizacaoMestre || !payload || String(payload.idUnico) !== String(idUnicoFicha) || !payload.dados) return;
+        carregarDadosNaTela(payload.dados);
+    });
+
     socket.on('connect', () => { 
         conectarSalaJogador(); 
     });
@@ -6504,42 +6525,35 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     function mostrarToastRolagem(roll) {
         const container = document.getElementById('toast-container');
         if (!container) return;
-        
-        let color = roll.corCategoria || "#2e7d32";
-        let shadow = roll.isCritico || roll.isDesastre ? `box-shadow: inset 0 0 15px rgba(0,0,0,0.1); border-color:${color};` : `border-color:${color};`;
-        
+        const color = roll.corCategoria || "#2e7d32";
         const toast = document.createElement('div');
         toast.className = 'toast-entry';
-        toast.style = `${shadow}; border-left-color: ${color};`;
-        
-        let resultHtml = roll.resultadoFinal ? `<div class="log-result" style="color: ${color}; font-size: 2.5rem; line-height:1; margin: 10px 0; text-align:center;">${roll.resultadoFinal}</div>` : '';
-        let detalhesBR = (roll.detalhes || "").replace(/\n/g, '<br>');
-
+        toast.style.setProperty('--toast-roll-color', color);
+        toast.style.borderColor = color;
+        const resultHtml = roll.resultadoFinal !== undefined && roll.resultadoFinal !== null && roll.resultadoFinal !== ''
+            ? `<div class="log-result" style="color:${color};font-size:2.5rem;line-height:1;margin:10px 0;text-align:center;">${roll.resultadoFinal}</div>`
+            : '';
+        const detalhesBR = (roll.detalhes || "").replace(/\n/g, '<br>');
         toast.innerHTML = `
-            <div class="log-header" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                <span style="flex: 1; word-break: break-word; text-align: left; line-height: 1.2; padding-right: 5px;"><strong class="log-player-name">${roll.playerName || 'Jogador'}</strong></span>
-                <span class="log-category" style="color:${color};">${roll.categoria}</span>
+            <div class="log-header" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                <span style="flex:1;word-break:break-word;text-align:left;line-height:1.2;padding-right:5px;"><strong class="log-player-name">${roll.playerName || 'Jogador'}</strong></span>
+                <span class="log-category">${roll.categoria || 'ROLAGEM'}</span>
             </div>
-            <div class="log-roll-name">${roll.nomeRolagem}</div>
+            <div class="log-roll-name">${roll.nomeRolagem || 'Teste'}</div>
             ${resultHtml}
             <div class="log-details">${detalhesBR}</div>
         `;
-        
-        toast.onclick = function() {
+        toast.onclick = () => {
             toast.style.animation = 'toastFadeOut 0.4s ease-in forwards';
-            setTimeout(() => { if(toast.parentElement) toast.remove(); }, 400);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 400);
         };
-
         container.appendChild(toast);
-
         setTimeout(() => {
-            if(toast.parentElement) {
+            if (toast.parentElement) {
                 toast.style.animation = 'toastFadeOut 0.4s ease-in forwards';
-                setTimeout(() => {
-                    if(toast.parentElement) toast.remove();
-                }, 400);
+                setTimeout(() => { if (toast.parentElement) toast.remove(); }, 400);
             }
-        }, 12000); 
+        }, 12000);
     }
 
 </script>
