@@ -3249,7 +3249,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
 
     // Auto-Save de Segurança a cada 5 segundos
     setInterval(() => {
-        if(fichaPronta) salvarFichaLocal();
+        if(fichaPronta && !modoVisualizacaoMestre) salvarFichaLocal();
     }, 5000);
 
     window.onload = () => {
@@ -3287,7 +3287,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
 
         if (arquivoDefineSala) {
             if (salaDoArquivo) localStorage.setItem('rpgFichaSala', salaDoArquivo);
-            else localStorage.removeItem('rpgFichaSala');
+            else if (!modoVisualizacaoMestre) localStorage.removeItem('rpgFichaSala');
         }
 
         let salaConectada = obterSalaDaUrl();
@@ -3419,8 +3419,13 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
                 const salaDaFicha = String(j.uidSala || '').trim().toUpperCase();
                 document.getElementById('uid-input').value = salaDaFicha;
                 meuUID = salaDaFicha;
-                if (salaDaFicha) localStorage.setItem('rpgFichaSala', salaDaFicha);
-                else localStorage.removeItem('rpgFichaSala');
+                if (!modoVisualizacaoMestre) {
+
+                    if (salaDaFicha) localStorage.setItem('rpgFichaSala', salaDaFicha);
+
+                    else localStorage.removeItem('rpgFichaSala');
+
+                }
             }
             
             document.getElementById('forca').value = j.attr ? j.attr.for : (j.forca || 0);
