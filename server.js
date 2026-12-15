@@ -76,12 +76,38 @@ io.on('connection', (socket) => {
             dadosAtualizados.defesa = defesaAtual;
         }
 
-        // Atualiza a "foto do momento" da sala sem apagar a Defesa.
+        // Atualiza o estado da sala e sincroniza PV/PM entre jogador e mestre.
         salas[salaUpper][data.dados.idUnico] = dadosAtualizados;
         data = { ...data, dados: dadosAtualizados };
 
-        // Grita no alto-falante para todos na sala atualizarem suas telas
+        // Mantém os recursos no banco mesmo quando a atualização veio do fluxo ao vivo.
+        try {
+            const banco = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+            banco.fichas = banco.fichas || {};
+            const idFicha = String(data.dados.idUnico);
+            const fichaAnterior = banco.fichas[idFicha] || {};
+            banco.fichas[idFicha] = {
+                ...fichaAnterior,
+                ...dadosAtualizados,
+                uidSala: fichaAnterior.uidSala || salaUpper
+            };
+            fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4));
+        } catch (erroBanco) {
+            console.error('Erro ao persistir recursos da ficha:', erroBanco);
+        }
+
         io.emit('atualizarDados', data);
+        socket.broadcast.emit('recursos_ficha_atualizados', {
+            idUnico: String(data.dados.idUnico),
+            uid: salaUpper,
+            hpAtual: dadosAtualizados.hpAtual,
+            hpMax: dadosAtualizados.hpMax,
+            hpTemporario: dadosAtualizados.hpTemporario,
+            mpAtual: dadosAtualizados.mpAtual,
+            mpMax: dadosAtualizados.mpMax,
+            mpTemporario: dadosAtualizados.mpTemporario,
+            origemSocket: socket.id
+        });
     });
 
     // Mestre clica no (X) para desconectar um jogador
@@ -219,6 +245,19 @@ io.on('connection', (socket) => {
                 salas[sala][String(dadosDaFicha.idUnico)] = dadosDaFicha;
                 io.emit('atualizarDados', { uid: sala, dados: dadosDaFicha });
             }
+
+            // Sincroniza somente PV/PM nas outras telas, inclusive no popup do Mestre.
+            socket.broadcast.emit('recursos_ficha_atualizados', {
+                idUnico: String(dadosDaFicha.idUnico),
+                uid: sala,
+                hpAtual: dadosDaFicha.hpAtual,
+                hpMax: dadosDaFicha.hpMax,
+                hpTemporario: dadosDaFicha.hpTemporario,
+                mpAtual: dadosDaFicha.mpAtual,
+                mpMax: dadosDaFicha.mpMax,
+                mpTemporario: dadosDaFicha.mpTemporario,
+                origemSocket: socket.id
+            });
 
             // Atualiza a ficha original do jogador quando o Mestre edita pelo popup.
             io.emit('ficha_atualizada', {
