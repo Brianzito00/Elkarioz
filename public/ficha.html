@@ -2153,7 +2153,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         #toast-container .toast-entry .log-roll-name { color:#5c3a21 !important; font:900 .95rem 'Cinzel',serif !important; text-transform:uppercase; border-bottom:1px dashed rgba(0,0,0,.14); padding-bottom:6px; }
         #toast-container .toast-entry .log-result { text-shadow:none !important; filter:none !important; font-family:'Cinzel',serif !important; }
         #toast-container .toast-entry .log-details { color:#444 !important; font:normal .8rem 'Roboto',sans-serif !important; }
-</style>
+.ficha-condicoes-ativas{margin:12px 0;padding:12px 15px;border:1px solid #b99a6c;border-radius:10px;background:linear-gradient(145deg,#fff8e9,#ead9ba);color:#4a3020}.ficha-condicoes-ativas h3{margin:0 0 8px;font:900 .8rem 'Cinzel',serif;color:#7a3925;letter-spacing:.06em}.ficha-condicoes-tags{display:flex;flex-wrap:wrap;gap:7px}.ficha-condicao-tag{padding:5px 9px;border-radius:20px;background:#6d3829;color:#fff0d4;font:800 .7rem 'Roboto',sans-serif}.ficha-condicoes-vazia{font-size:.76rem;color:#8b755a;font-style:italic}</style>
     <!-- Paleta pergaminho: tema visual separado, sem mudanças nas mecânicas -->
     <link rel="stylesheet" href="tema_pergaminho_elkarioz.css">
     <link rel="stylesheet" href="overlay-retrato-ficha.css">
@@ -3197,6 +3197,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     let dbPericiasCustom = []; 
     let dbBonusPericias = [];
     let dbInventario = [];
+    let condicoesAtivas = [];
     let dbProficiencias = [];
     let dbHabilidades = [];
     let dbMagias = [];
@@ -3392,7 +3393,8 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
                 int: getValor('intelecto'),
                 sab: getValor('sabedoria'),
                 car: getValor('carisma')
-            }
+            },
+            condicoesAtivas: condicoesAtivas || []
         };
     }
 
@@ -3414,6 +3416,8 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             document.getElementById('nivel').value = j.nivel ?? 1;
             document.getElementById('defesa-personagem').value = j.defesa ?? 0;
             definirModoCombate(j.modoCombate, false);
+            condicoesAtivas = Array.isArray(j.condicoesAtivas) ? j.condicoesAtivas : [];
+            renderizarCondicoesAtivas();
 
             if (Object.prototype.hasOwnProperty.call(j, 'uidSala')) {
                 const salaDaFicha = String(j.uidSala || '').trim().toUpperCase();
@@ -3476,6 +3480,8 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             
             fichaDados.mundoRecebido = normalizarMundoRecebido(j.mundoRecebido);
             
+            renderizarCondicoesAtivas();
+            recalcularTudo();
             renderizarListas();
             renderizarMundoRecebido();
             
@@ -3484,7 +3490,9 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         }
     }
 
-    function salvarFichaLocal() {
+    function renderizarCondicoesAtivas(){let box=document.getElementById('ficha-condicoes-ativas');if(!box){box=document.createElement('section');box.id='ficha-condicoes-ativas';box.className='ficha-condicoes-ativas';const status=document.querySelector('.status-container');if(status?.parentNode)status.parentNode.insertBefore(box,status.nextSibling);else document.body.insertBefore(box,document.body.firstChild);}const lista=Array.isArray(condicoesAtivas)?condicoesAtivas:[];box.innerHTML='<h3>CONDIÇÕES ATIVAS</h3>'+(lista.length?'<div class="ficha-condicoes-tags">'+lista.map(c=>'<span class="ficha-condicao-tag">'+String(c.nome||c.id||'Condição').replace(/[&<>"]/g,'')+'</span>').join('')+'</div>':'<span class="ficha-condicoes-vazia">Nenhuma condição ativa.</span>');}
+function penalidadeCondicoesParaRolagem(nome){const texto=String(nome||'').toLowerCase(),ataque=/^atq:|ataque|\batq\b/.test(texto),corpo=/corpo a corpo|\bcorpo\b/.test(texto);return (Array.isArray(condicoesAtivas)?condicoesAtivas:[]).reduce((total,c)=>total+(ataque?Number(c.ataques||0)+(corpo?Number(c.ataqueCorpo||0):0):Number(c.testes||0)),0);}
+function salvarFichaLocal() {
         if (!fichaPronta) return; 
 
         const retratoNormal = obterUrlRetrato('normal');
@@ -3518,6 +3526,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             dbHabilidades: dbHabilidades || [], 
             dbMagias: dbMagias || [],
             dbCompanheiros: dbCompanheiros || [],
+            condicoesAtivas: condicoesAtivas || [],
             mundoRecebido: fichaDados.mundoRecebido || []
         };
         
@@ -4129,7 +4138,8 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         }); 
         
         let defBase = getValor('defesa-personagem') || 0;
-        document.getElementById('defesa-total').innerText = defBase + bonusDefesaEquipamentos;
+        const penalidadeDefesaCondicoes=(Array.isArray(condicoesAtivas)?condicoesAtivas:[]).reduce((t,c)=>t+Number(c.defesa||0),0);
+        document.getElementById('defesa-total').innerText = Math.max(0,defBase+bonusDefesaEquipamentos+penalidadeDefesaCondicoes);
 
         let moedas = getValor('moedas-atual');
         cargaAtual += Math.floor(moedas / 20);
@@ -6412,7 +6422,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             } else {
                 
                 let dadoReal = currentRollData.isFisico ? currentRollData.valorFisico : Math.floor(Math.random() * 20) + 1; 
-                let bonus = currentRollData.bonus; 
+                let bonus = currentRollData.bonus + penalidadeCondicoesParaRolagem(nome); 
                 let totalSoma = dadoReal + bonus;
                 let categoria = "NORMAL", corCataroria = "#2e7d32"; 
                 let extraCritHtml = ""; 
