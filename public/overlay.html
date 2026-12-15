@@ -95,25 +95,38 @@
         .avatar-box {
             width: 180px;
             height: 180px;
-            border: none;
-            border-radius: 0;
-            background: transparent;
-            overflow: visible;
+            box-sizing: border-box;
+            border: 5px solid #24170f;
+            outline: 2px solid #c69a45;
+            outline-offset: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 28%, rgba(112,83,48,.88), rgba(25,18,14,.96) 72%);
+            overflow: hidden;
             position: relative;
             z-index: 10; /* Fica por cima das barras */
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: none;
+            box-shadow: 0 0 0 2px rgba(0,0,0,.7), 0 5px 12px rgba(0,0,0,.65);
+        }
+
+        .avatar-box::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border: 1px solid rgba(239,205,132,.72);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
         }
 
         .avatar-box img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-            object-position: center bottom;
+            object-position: center center;
             border: none;
-            border-radius: 0;
+            border-radius: 50%;
             filter: drop-shadow(0 5px 7px rgba(0,0,0,.72));
         }
 
