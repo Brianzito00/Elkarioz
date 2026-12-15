@@ -3248,10 +3248,9 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         }
     });
 
-    // Auto-Save de Segurança a cada 5 segundos
-    setInterval(() => {
-        if(fichaPronta && !modoVisualizacaoMestre) salvarFichaLocal();
-    }, 5000);
+    // O salvamento ocorre pelo debounce de edição e pelas ações explícitas.
+    // Evita regravar snapshots antigos e sobrescrever alterações recebidas de outra sessão.
+
 
     window.onload = () => {
         if (modoVisualizacaoMestre) {
@@ -3609,13 +3608,21 @@ function salvarFichaLocal() {
     // === SOCKET.IO EVENTOS ===
     socket.on('ficha_atualizada', payload => {
         if (modoVisualizacaoMestre || !payload || String(payload.idUnico) !== String(idUnicoFicha) || !payload.dados) return;
+        const salaLocal = String(document.getElementById('uid-input')?.value || meuUID || '').trim().toUpperCase();
+        const salaRemota = String(payload.uidSala || payload.dados.uidSala || '').trim().toUpperCase();
+        if (salaLocal && salaRemota && salaLocal !== salaRemota) return;
         carregarDadosNaTela(payload.dados);
+        recalcularTudo();
+        atualizarBarras();
     });
 
     // PV/PM são sincronizados separadamente para não sobrescrever outros campos
     // que estejam sendo editados na ficha aberta em outra tela.
     socket.on('recursos_ficha_atualizados', payload => {
         if (!payload || String(payload.idUnico) !== String(idUnicoFicha)) return;
+        const salaLocal = String(document.getElementById('uid-input')?.value || meuUID || '').trim().toUpperCase();
+        const salaRemota = String(payload.uid || '').trim().toUpperCase();
+        if (salaLocal && salaRemota && salaLocal !== salaRemota) return;
         const campos = {
             'vida-atual': payload.hpAtual,
             'vida-max': payload.hpMax,
@@ -4127,23 +4134,11 @@ function salvarFichaLocal() {
     }
 
     function sincronizarComMestre() {
-        if (!fichaPronta) return; 
-        salvarFichaLocal(); 
-
-        let uidAtual = document.getElementById('uid-input').value.trim().toUpperCase();
-        if (!uidAtual || uidAtual === "SEM SALA") return; 
-        
-        let bonusDefesaEquipamentos = dbInventario.reduce((acc, i) => acc + (i.equipado && i.tipo === 'armadura' ? (parseFloat(i.bonusDefesa)||0) : 0), 0);
-
-        if (typeof socket !== 'undefined' && socket.emit) {
-            socket.emit('atualizarDados', { 
-                uid: uidAtual, 
-                dados: {
-                    ...lerCampos(),
-                    defesa: getValor('defesa-personagem') || 0
-                } 
-            });
-        }
+        if (!fichaPronta) return;
+        // salvar_ficha_db persiste o snapshot completo e atualiza o estado da sala.
+        // Não emitir também atualizarDados com um snapshot parcial: isso criava
+        // gravações concorrentes e deixava os dados da ficha inconsistentes.
+        return salvarFichaLocal();
     }
 
     // === CÁLCULOS E LÓGICA DE INTERFACE ===
