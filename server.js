@@ -72,7 +72,11 @@ io.on('connection', (socket) => {
         const dadosAtualizados = { ...data.dados };
         const defesaRecebida = Number(dadosAtualizados.defesa);
         const defesaAtual = Number(salas[salaUpper][data.dados.idUnico]?.defesa);
-        if ((!Number.isFinite(defesaRecebida) || defesaRecebida === 0) && Number.isFinite(defesaAtual) && defesaAtual > 0) {
+        // Fichas novas enviam defesaBase explicitamente: nesse caso, zero é um
+        // valor legítimo (por exemplo, ao desequipar uma armadura).
+        if (!Object.prototype.hasOwnProperty.call(dadosAtualizados, 'defesaBase')
+            && (!Number.isFinite(defesaRecebida) || defesaRecebida === 0)
+            && Number.isFinite(defesaAtual) && defesaAtual > 0) {
             dadosAtualizados.defesa = defesaAtual;
         }
 
@@ -233,9 +237,11 @@ io.on('connection', (socket) => {
             const fichaAnterior = banco.fichas[String(dadosDaFicha.idUnico)] || {};
             const defesaNova = Number(dadosDaFicha.defesa);
             const defesaAnterior = Number(fichaAnterior.defesa);
-            // Uma edição de outro campo não pode apagar a Defesa já registrada.
-            // Só aceita zero quando não havia um valor anterior válido.
-            if ((!Number.isFinite(defesaNova) || defesaNova === 0) && Number.isFinite(defesaAnterior) && defesaAnterior > 0) {
+            // Compatibilidade com clientes antigos que ainda não enviam defesaBase.
+            // Clientes atuais podem enviar Defesa total igual a zero legitimamente.
+            if (!Object.prototype.hasOwnProperty.call(dadosDaFicha, 'defesaBase')
+                && (!Number.isFinite(defesaNova) || defesaNova === 0)
+                && Number.isFinite(defesaAnterior) && defesaAnterior > 0) {
                 dadosDaFicha.defesa = defesaAnterior;
             }
             const sala = String(dadosDaFicha.uidSala || fichaAnterior.uidSala || '').trim().toUpperCase();
