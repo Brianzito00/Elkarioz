@@ -3417,7 +3417,6 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             document.getElementById('defesa-personagem').value = j.defesaBase ?? j.defesa ?? 0;
             definirModoCombate(j.modoCombate, false);
             condicoesAtivas = Array.isArray(j.condicoesAtivas) ? j.condicoesAtivas : [];
-            renderizarCondicoesAtivas();
 
             if (Object.prototype.hasOwnProperty.call(j, 'uidSala')) {
                 const salaDaFicha = String(j.uidSala || '').trim().toUpperCase();
@@ -3479,8 +3478,6 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             dbCompanheiros = Array.isArray(j.dbCompanheiros) ? j.dbCompanheiros.map(normalizarCompanheiro) : [];
             
             fichaDados.mundoRecebido = normalizarMundoRecebido(j.mundoRecebido);
-            
-            renderizarCondicoesAtivas();
             recalcularTudo();
             renderizarListas();
             renderizarMundoRecebido();
@@ -3489,8 +3486,6 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             console.error("Erro ao preencher a ficha: ", e);
         }
     }
-
-    function renderizarCondicoesAtivas(){let box=document.getElementById('ficha-condicoes-ativas');if(!box){box=document.createElement('section');box.id='ficha-condicoes-ativas';box.className='ficha-condicoes-ativas';const status=document.querySelector('.status-container');if(status?.parentNode)status.parentNode.insertBefore(box,status.nextSibling);else document.body.insertBefore(box,document.body.firstChild);}const lista=Array.isArray(condicoesAtivas)?condicoesAtivas:[];box.innerHTML='<h3>CONDIÇÕES ATIVAS</h3>'+(lista.length?'<div class="ficha-condicoes-tags">'+lista.map(c=>'<span class="ficha-condicao-tag">'+String(c.nome||c.id||'Condição').replace(/[&<>"]/g,'')+'</span>').join('')+'</div>':'<span class="ficha-condicoes-vazia">Nenhuma condição ativa.</span>');}
 function penalidadeCondicoesParaRolagem(nome){
     const texto=String(nome||'').toLowerCase();
     const ataque=/^atq:|ataque|\\batq\\b/.test(texto);
