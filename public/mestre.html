@@ -1845,6 +1845,37 @@
         .player-card-recurso-titulo i { font-style:normal; font-weight:700; opacity:.65; }
         .player-card-recurso .bar-bg { height:10px; border-width:1px; border-radius:8px; }
         .btn-abrir-ficha-jogador{width:100%;padding:9px;border:1px solid #8b5a2b;border-radius:7px;background:#80502f;color:#fff8e9;font-weight:900;cursor:pointer}
+
+        /* Refinamento visual dos cards de personagens */
+        .player-card-outrolado{isolation:isolate;padding:13px;gap:11px;border:1px solid rgba(125,82,45,.42);border-radius:15px;background:linear-gradient(145deg,rgba(255,252,243,.97),rgba(239,226,202,.96));box-shadow:0 5px 15px rgba(48,29,15,.12),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+        .player-card-outrolado::before{z-index:-1;width:4px;background:linear-gradient(180deg,#b28a53,#68402b 55%,#9d573d);opacity:1}
+        .player-card-outrolado:hover{transform:translateY(-3px);border-color:rgba(139,90,43,.8);box-shadow:0 10px 24px rgba(48,29,15,.18),inset 0 1px 0 #fff}
+        .player-card-topo{gap:12px;padding-right:17px}
+        .player-card-retrato{flex-basis:70px;width:70px;height:80px;border:2px solid #76502f;border-radius:9px;background:#e8d9bd;box-shadow:0 3px 9px rgba(45,27,14,.2)}
+        .player-card-identidade .player-name{color:#432b1d;font-size:1.04rem;letter-spacing:.035em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+        .player-card-identidade .player-realname{color:#8a6240;font-size:.66rem;letter-spacing:.09em}
+        .player-card-detalhes{gap:5px 8px;color:#765536;font-size:.59rem}
+        .player-card-defesa{flex-basis:45px;width:45px;height:50px;border:1px solid #a98554;border-radius:9px;background:linear-gradient(145deg,#f8edda,#e7d4b2);box-shadow:0 2px 6px rgba(62,39,25,.1)}
+        .player-card-defesa small{color:#80603e;letter-spacing:.12em}
+        .player-card-defesa strong{color:#432d1e;font-size:1.28rem}
+        .player-card-recursos{gap:8px}
+        .player-card-recurso{padding:8px 9px 9px;border:1px solid rgba(145,108,66,.32);border-radius:9px;background:linear-gradient(145deg,rgba(255,250,239,.9),rgba(235,222,199,.78));box-shadow:inset 0 1px 2px rgba(255,255,255,.8)}
+        .player-card-recurso-titulo{color:#60442d;font-size:.66rem}
+        .player-card-recurso-titulo strong{color:#49301f;font-size:.78rem}
+        .player-card-recurso .bar-bg{height:11px;border:1px solid rgba(70,48,31,.22);border-radius:20px;background:#d8c9ae;box-shadow:inset 0 1px 2px rgba(45,30,18,.15)}
+        .player-card-recurso .bar-fill{border-radius:20px}
+        .player-card-outrolado .fill-hp{background-color:#a83e37}
+        .player-card-outrolado .fill-mp{background-color:#477b91}
+        .condicao-tags-card{display:flex;flex-wrap:wrap;gap:6px}
+        .condicao-tag-card{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 10px;border:1px solid rgba(139,75,48,.3);border-radius:20px;background:linear-gradient(135deg,#78432f,#593323);color:#fff4df;font:800 .65rem 'Roboto',sans-serif;box-shadow:0 2px 5px rgba(55,31,19,.12)}
+        .btn-remover-condicao-card{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+        .btn-remover-condicao-card:hover{background:#fff;color:#7a3028}
+        .btn-abrir-ficha-jogador{min-height:38px;padding:9px 12px;border:1px solid #79502f;border-radius:9px;background:linear-gradient(135deg,#865632,#674027);color:#fff8e9;font:900 .78rem 'Roboto',sans-serif;letter-spacing:.045em;box-shadow:0 3px 7px rgba(66,40,22,.17),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+        .btn-abrir-ficha-jogador:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 5px 11px rgba(66,40,22,.22)}
+        .btn-kick{top:7px;right:8px;width:22px;height:22px;border:1px solid rgba(139,90,43,.22);border-radius:7px;background:rgba(255,248,235,.88);color:#985044;font-size:1.15rem;line-height:1}
+        .btn-kick:hover{background:#8c3e32;color:#fff;transform:scale(1.06)}
+        @media(max-width:520px){.player-card-outrolado{padding:11px;gap:10px}.player-card-retrato{flex-basis:62px;width:62px;height:72px}.player-card-recursos{gap:6px}}
+
         .modal-ficha-jogador{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:20px;background:#120c08cc}.modal-ficha-jogador.aberto{display:flex}.modal-ficha-jogador-painel{position:relative;width:min(1450px,98vw);height:94vh;max-height:94vh;overflow:hidden;padding:0;border:2px solid #8b5a2b;border-radius:12px;background:#f0e3ca;color:#3e2723}
         .modal-ficha-iframe-painel iframe{display:block;width:100%;height:100%;border:0;border-radius:10px;background:#f0e3ca}.modal-ficha-fechar{position:absolute;right:12px;top:8px;font-size:2rem;border:0;background:none;cursor:pointer;color:#6b251f}.modal-ficha-topo{display:flex;gap:14px;align-items:center;border-bottom:1px solid #b99b70;padding-bottom:14px}.modal-ficha-topo img{width:78px;height:78px;object-fit:cover;border:3px solid #8b5a2b;border-radius:8px}.modal-ficha-topo h2{margin:0;color:#6b251f}.modal-ficha-secao{margin:14px 0;padding:13px;border:1px solid #c5aa7d;border-radius:8px;background:#fff9ed}.modal-ficha-secao h3{margin:0 0 10px;color:#7a3525;font-size:.9rem}.modal-ficha-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.modal-ficha-campo{padding:8px;background:#eadcc5;border-radius:6px}.modal-ficha-campo small{display:block;color:#8b5a2b;font-size:.65rem;font-weight:bold}.modal-ficha-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.modal-ficha-item{padding:9px;background:#f8efdf;border:1px solid #d0b991;border-radius:7px;overflow-wrap:anywhere}.modal-ficha-item pre{white-space:pre-wrap;font-size:.72rem;margin:5px 0 0}
 
