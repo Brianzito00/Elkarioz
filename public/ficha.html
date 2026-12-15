@@ -3381,7 +3381,8 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             mpAtual: getValor('mana-atual'),
             mpMax: getValor('mana-max'),
             mpTemporario: getValor('mana-temporaria'),
-            defesa: getValor('defesa-personagem') || 0,
+            defesa: Number(document.getElementById('defesa-total')?.innerText) || 0,
+            defesaBase: getValor('defesa-personagem') || 0,
             img: obterRetratoAtivo(),
             imgNormal: obterUrlRetrato('normal'),
             imgFerido: obterUrlRetrato('ferido'),
@@ -3413,7 +3414,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             document.getElementById('classe-input').value = j.classe || '';
             document.getElementById('divindade-input').value = j.divindade || '';
             document.getElementById('nivel').value = j.nivel ?? 1;
-            document.getElementById('defesa-personagem').value = j.defesa ?? 0;
+            document.getElementById('defesa-personagem').value = j.defesaBase ?? j.defesa ?? 0;
             definirModoCombate(j.modoCombate, false);
             condicoesAtivas = Array.isArray(j.condicoesAtivas) ? j.condicoesAtivas : [];
             renderizarCondicoesAtivas();
@@ -3519,7 +3520,8 @@ function salvarFichaLocal() {
             nivel: document.getElementById('nivel').value,
             modoCombate: modoCombateAtivo,
             recursosTemporariosSomados: true,
-            defesa: getValor('defesa-personagem') || 0,
+            defesa: Number(document.getElementById('defesa-total')?.innerText) || 0,
+            defesaBase: getValor('defesa-personagem') || 0,
             forca: getValor('forca'), agilidade: getValor('agilidade'), vigor: getValor('vigor'), 
             intelecto: getValor('intelecto'), sabedoria: getValor('sabedoria'), carisma: getValor('carisma'),
             hpAtual: getValor('vida-atual'), hpMax: getValor('vida-max'), hpTemporario: getValor('vida-temporaria'),
@@ -4163,18 +4165,21 @@ function salvarFichaLocal() {
 
         dbInventario.forEach(i => {
             if (!i) return;
-            const equipado = i.equipado === true || i.equipado === 1 || i.equipado === 'true';
+            const equipado = i.equipado === true || i.equipado === 1 || i.equipado === '1' || i.equipado === 'true';
             if (!equipado) return;
 
             cargaAtual += (parseFloat(i.peso) || 0);
 
-            // Compatibilidade com armaduras/escudos e fichas antigas recebidas do mestre.
-            const tipoItem = String(i.tipo || i.categoria || '').trim().toLowerCase()
+            // Reconhece armaduras/escudos mesmo quando o catálogo antigo salva
+            // a categoria em outro campo ou informa a Defesa sem tipo explícito.
+            const tipoItem = String(i.tipo || i.categoria || i.subtipo || '').trim().toLowerCase()
                 .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
-            const ehArmadura = ['armadura', 'escudo', 'protecao', 'protecoes'].includes(tipoItem);
+            const bonusDefesa = i.bonusDefesa ?? i.defesa ?? i.def ?? i.bonus ?? i.defesaBonus ?? 0;
+            const penalidadeArmadura = i.penalidadeArmadura ?? i.penalidade ?? 0;
+            const temBonusDefesa = bonusDefesa !== '' && Number.isFinite(Number(bonusDefesa)) && Number(bonusDefesa) !== 0;
+            const ehArmadura = ['armadura', 'escudo', 'protecao', 'protecoes', 'armaduras'].includes(tipoItem)
+                || (temBonusDefesa && !['arma', 'corpo', 'dist', 'consumivel', 'municao'].includes(tipoItem));
             if (ehArmadura) {
-                const bonusDefesa = i.bonusDefesa ?? i.defesa ?? i.def ?? i.bonus ?? 0;
-                const penalidadeArmadura = i.penalidadeArmadura ?? i.penalidade ?? 0;
                 bonusDefesaEquipamentos += (parseFloat(bonusDefesa) || 0);
                 penalidadeArmaduraTotal += Math.abs(parseFloat(penalidadeArmadura) || 0);
             }
