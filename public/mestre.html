@@ -1850,7 +1850,7 @@
 
         @media (max-width:520px) { #players-container { grid-template-columns:1fr; } .player-card-topo { gap:9px; } .player-card-retrato { flex-basis:64px; width:64px; height:78px; } .player-card-recursos { gap:6px; } }
 
-    </style>
+    .mesa-titulo-acoes{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.mesa-titulo-acoes .section-title{margin:0}.btn-condicoes-mesa{border:1px solid #9b713d;border-radius:8px;padding:9px 15px;background:linear-gradient(145deg,#6c3827,#43251d);color:#f8e8c8;font:900 .78rem 'Cinzel',serif;letter-spacing:.06em;cursor:pointer}.condicoes-modal{position:fixed;inset:0;z-index:100500;background:#130c08d9;display:none;align-items:center;justify-content:center;padding:18px}.condicoes-modal.aberto{display:flex}.condicoes-painel{width:min(1050px,97vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;background:#f2e5cd;border:2px solid #946b3b;border-radius:14px;color:#40291c}.condicoes-cabecalho{padding:18px 22px;background:linear-gradient(120deg,#4a281f,#70432c);color:#f8e9cd;display:flex;align-items:center;justify-content:space-between}.condicoes-cabecalho h2{margin:0;font:900 1.25rem 'Cinzel',serif}.condicoes-cabecalho p{margin:4px 0 0;font-size:.8rem}.condicoes-fechar{border:0;background:transparent;color:#f8e9cd;font-size:1.8rem;cursor:pointer}.condicoes-controles{padding:14px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.condicoes-controles input,.condicoes-controles select{padding:11px;border:1px solid #b89b70;border-radius:7px;background:#fff9ee;color:#49301f}.condicoes-lista{padding:14px 18px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.condicao-card{padding:13px;border:1px solid #c5a878;border-radius:9px;background:#fff9ee;display:flex;flex-direction:column;gap:7px}.condicao-card h3{margin:0;color:#6d3825;font:900 .92rem 'Cinzel',serif}.condicao-card p{margin:0;font-size:.8rem;line-height:1.45}.condicao-efeitos{font-size:.72rem;font-weight:900;color:#8a5a25;text-transform:uppercase}.condicao-card button{margin-top:auto;border:0;border-radius:6px;padding:8px;background:#68402b;color:#fff3dd;font-weight:900;cursor:pointer}.condicao-card button:disabled{opacity:.45}.condicoes-rodape{padding:10px 18px;border-top:1px solid #cbb28a;font-size:.75rem;color:#70583e}@media(max-width:600px){.condicoes-controles,.condicoes-lista{grid-template-columns:1fr}}</style>
     <!-- Escudo com a mesma paleta de pergaminho da ficha -->
     <link rel="stylesheet" href="tema_pergaminho_mestre_elkarioz.css">
     <link rel="stylesheet" href="catalogo_arsenal_elkarioz.css">
@@ -1935,7 +1935,7 @@
                     <div class="mesa-jogadores" style="background: transparent; border: none; box-shadow: none; padding: 0;">
                         
                         <div class="box-rpg" style="flex: 1; display: flex; flex-direction: column; overflow: hidden; height: 100%;">
-                            <h2 class="section-title">MESA DE JOGADORES <span id="contador-jogadores" style="color:#b71c1c;">(0)</span></h2>
+                            <div class="mesa-titulo-acoes"><h2 class="section-title">MESA DE JOGADORES <span id="contador-jogadores" style="color:#b71c1c;">(0)</span></h2><button type="button" class="btn-condicoes-mesa" onclick="abrirCatalogoCondicoes()">☷ CONDIÇÕES</button></div>
                             <div id="players-container">
                                 <p style="grid-column: 1/-1; text-align:center; font-style:italic; color:#8b5a2b; font-size:0.9rem;" id="status-texto">Configure a sessão e envie o link para os jogadores entrarem.</p>
                             </div>
@@ -4181,5 +4181,30 @@
 <script src="locais-mestre.js"></script>
 <script src="monstros-overlay.js"></script>
 <script src="catalogo_ameacas_elkarioz.js"></script>
+<div class="condicoes-modal" id="modal-catalogo-condicoes" onclick="if(event.target===this)fecharCatalogoCondicoes()"><div class="condicoes-painel"><div class="condicoes-cabecalho"><div><h2>CATÁLOGO DE CONDIÇÕES</h2><p>Escolha uma condição e aplique diretamente à ficha do personagem.</p></div><button class="condicoes-fechar" onclick="fecharCatalogoCondicoes()">×</button></div><div class="condicoes-controles"><input id="condicoes-busca" type="search" placeholder="Buscar condição..." oninput="renderizarCatalogoCondicoes()"><select id="condicoes-alvo" onchange="renderizarCatalogoCondicoes()"><option value="">Selecione um jogador...</option></select></div><div class="condicoes-lista" id="condicoes-lista"></div><div class="condicoes-rodape">As condições ficam salvas na ficha e sincronizadas com o jogador em tempo real.</div></div></div>
+<script>
+
+const catalogoCondicoesMesa=[
+{id:'abalado',nome:'Abalado',grupo:'Mental',descricao:'Medo ou perturbação momentânea.',efeitos:'−2 em testes',testes:-2},
+{id:'apavorado',nome:'Apavorado',grupo:'Mental',descricao:'Medo intenso; não consegue se aproximar voluntariamente da fonte do medo.',efeitos:'−2 em testes',testes:-2},
+{id:'atordoado',nome:'Atordoado',grupo:'Incapacitação',descricao:'Fica sem condições de agir normalmente.',efeitos:'−5 na Defesa',defesa:-5},
+{id:'caido',nome:'Caído',grupo:'Movimento',descricao:'Está no chão e tem dificuldade para atacar e se defender em combate corpo a corpo.',efeitos:'−5 em ataques corpo a corpo e Defesa contra ataques corpo a corpo',ataqueCorpo:-5,defesaCorpo:-5},
+{id:'cego',nome:'Cego',grupo:'Sentidos',descricao:'Não enxerga; tem grande dificuldade para atacar e perceber o ambiente.',efeitos:'−5 em ataques; −10 em Percepção',ataques:-5,percepcao:-10},
+{id:'desprevenido',nome:'Desprevenido',grupo:'Combate',descricao:'Não está preparado para reagir a uma ameaça.',efeitos:'−5 na Defesa',defesa:-5},
+{id:'enjoado',nome:'Enjoado',grupo:'Físico',descricao:'Mal-estar que prejudica suas ações.',efeitos:'−2 em testes',testes:-2},
+{id:'esmorecido',nome:'Esmorecido',grupo:'Mental',descricao:'Abatido por efeito debilitante.',efeitos:'−2 em testes',testes:-2},
+{id:'exausto',nome:'Exausto',grupo:'Físico',descricao:'Cansaço extremo que compromete suas ações.',efeitos:'−5 em testes',testes:-5},
+{id:'fatigado',nome:'Fatigado',grupo:'Físico',descricao:'Cansaço que prejudica o desempenho.',efeitos:'−2 em testes',testes:-2},
+{id:'ofuscado',nome:'Ofuscado',grupo:'Sentidos',descricao:'Visão prejudicada por luz intensa ou efeito semelhante.',efeitos:'−2 em ataques e Percepção',ataques:-2,percepcao:-2},
+{id:'surpreendido',nome:'Surpreendido',grupo:'Combate',descricao:'Foi pego desprevenido no início de um confronto.',efeitos:'−5 na Defesa',defesa:-5},
+{id:'vulneravel',nome:'Vulnerável',grupo:'Combate',descricao:'Está exposto a ataques.',efeitos:'−2 na Defesa',defesa:-2}
+];
+function abrirCatalogoCondicoes(){const s=document.getElementById('condicoes-alvo');s.innerHTML='<option value="">Selecione um jogador...</option>'+Object.entries(jogadores).map(([id,p])=>'<option value="'+String(id).replace(/"/g,'&quot;')+'">'+String(p.charName||p.playerName||'Jogador').replace(/</g,'&lt;')+'</option>').join('');document.getElementById('modal-catalogo-condicoes').classList.add('aberto');renderizarCatalogoCondicoes();}
+function fecharCatalogoCondicoes(){document.getElementById('modal-catalogo-condicoes').classList.remove('aberto');}
+function renderizarCatalogoCondicoes(){const q=(document.getElementById('condicoes-busca').value||'').toLowerCase(),id=document.getElementById('condicoes-alvo').value,p=jogadores[id],ativas=Array.isArray(p?.condicoesAtivas)?p.condicoesAtivas:[];document.getElementById('condicoes-lista').innerHTML=catalogoCondicoesMesa.filter(c=>(c.nome+' '+c.grupo+' '+c.descricao).toLowerCase().includes(q)).map(c=>{const ativa=ativas.some(x=>x.id===c.id);return '<article class="condicao-card"><h3>'+c.nome+'</h3><span class="condicao-efeitos">'+c.grupo+' · '+c.efeitos+'</span><p>'+c.descricao+'</p><button '+(!id?'disabled':'')+' onclick="alternarCondicaoJogador(\''+c.id+'\')">'+(ativa?'✓ ATIVA — REMOVER':'＋ APLICAR AO JOGADOR')+'</button></article>';}).join('')||'<p>Nenhuma condição encontrada.</p>';}
+function alternarCondicaoJogador(id){const alvo=document.getElementById('condicoes-alvo').value;if(!alvo)return alert('Selecione um jogador primeiro.');const c=catalogoCondicoesMesa.find(x=>x.id===id),p=jogadores[alvo];if(!c||!p)return;const atuais=Array.isArray(p.condicoesAtivas)?p.condicoesAtivas.slice():[],novas=atuais.some(x=>x.id===id)?atuais.filter(x=>x.id!==id):atuais.concat([{...c}]);socket.emit('definir_condicoes_jogador',{uid:gmUid,idUnico:alvo,condicoes:novas},r=>{if(!r?.ok)return alert(r?.error||'Não foi possível atualizar.');p.condicoesAtivas=novas;renderizarCatalogoCondicoes();renderizarJogadores();});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharCatalogoCondicoes();});
+
+</script>
 </body>
 </html>
