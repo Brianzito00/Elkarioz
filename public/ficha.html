@@ -3490,7 +3490,17 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     }
 
     function renderizarCondicoesAtivas(){let box=document.getElementById('ficha-condicoes-ativas');if(!box){box=document.createElement('section');box.id='ficha-condicoes-ativas';box.className='ficha-condicoes-ativas';const status=document.querySelector('.status-container');if(status?.parentNode)status.parentNode.insertBefore(box,status.nextSibling);else document.body.insertBefore(box,document.body.firstChild);}const lista=Array.isArray(condicoesAtivas)?condicoesAtivas:[];box.innerHTML='<h3>CONDIÇÕES ATIVAS</h3>'+(lista.length?'<div class="ficha-condicoes-tags">'+lista.map(c=>'<span class="ficha-condicao-tag">'+String(c.nome||c.id||'Condição').replace(/[&<>"]/g,'')+'</span>').join('')+'</div>':'<span class="ficha-condicoes-vazia">Nenhuma condição ativa.</span>');}
-function penalidadeCondicoesParaRolagem(nome){const texto=String(nome||'').toLowerCase(),ataque=/^atq:|ataque|\batq\b/.test(texto),corpo=/corpo a corpo|\bcorpo\b/.test(texto);return (Array.isArray(condicoesAtivas)?condicoesAtivas:[]).reduce((total,c)=>total+(ataque?Number(c.ataques||0)+(corpo?Number(c.ataqueCorpo||0):0):Number(c.testes||0)),0);}
+function penalidadeCondicoesParaRolagem(nome){
+    const texto=String(nome||'').toLowerCase();
+    const ataque=/^atq:|ataque|\\batq\\b/.test(texto);
+    const percepcao=/percep[cç][aã]o|observa[cç][aã]o/.test(texto);
+    const corpo=!!(currentRollData && currentRollData.isAtaqueArma && (dbInventario||[]).some(i=>i && i.equipado && i.nome && texto.includes(String(i.nome).toLowerCase()) && ['corpo','corpo a corpo','cac'].includes(String(i.tipo||'').toLowerCase())));
+    return (Array.isArray(condicoesAtivas)?condicoesAtivas:[]).reduce((total,c)=>{
+        if(ataque) return total+Number(c.ataques||0)+(corpo?Number(c.ataqueCorpo||0):0);
+        if(percepcao) return total+Number(c.testes||0)+Number(c.percepcao||0);
+        return total+Number(c.testes||0);
+    },0);
+}
 function salvarFichaLocal() {
         if (!fichaPronta) return; 
 
