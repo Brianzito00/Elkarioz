@@ -117,19 +117,38 @@ io.on('connection', (socket) => {
             return;
         }
         const antigo = retratosEmDestaque.get(mesa);
-        const visible = !(antigo && antigo.visible && antigo.playerId === id);
-        const proximo = visible
-            ? {
-                sala: mesa,
-                visible: true,
-                playerId: id,
-                nome: String(payload.nome || 'Aventureiro').trim().slice(0, 90),
-                raca: String(payload.raca || '').trim().slice(0, 65),
-                kind: payload.kind === 'local' ? 'local' : (payload.kind === 'monstro' ? 'monstro' : (payload.kind === 'npc' ? 'npc' : 'personagem')),
-                url,
-                updatedAt: Date.now()
-            }
-            : { sala: mesa, visible: false, updatedAt: Date.now() };
+        const kind = payload.kind === 'local' ? 'local' : (payload.kind === 'monstro' ? 'monstro' : (payload.kind === 'npc' ? 'npc' : 'personagem'));
+        const retrato = {
+            sala: mesa,
+            visible: true,
+            playerId: id,
+            nome: String(payload.nome || 'Aventureiro').trim().slice(0, 90),
+            raca: String(payload.raca || '').trim().slice(0, 65),
+            kind,
+            url,
+            updatedAt: Date.now()
+        };
+
+        // O Local Ativo fica guardado enquanto NPCs ou monstros aparecem.
+        // Ao ocultar o retrato temporário, o local é restaurado automaticamente.
+        const localAnterior = antigo?.kind === 'local'
+            ? antigo
+            : (antigo?.localRetorno || null);
+        let proximo;
+        let visible;
+
+        if (antigo && antigo.visible && antigo.playerId === id) {
+            visible = false;
+            proximo = kind !== 'local' && localAnterior
+                ? { ...localAnterior, visible: true, updatedAt: Date.now() }
+                : { sala: mesa, visible: false, updatedAt: Date.now() };
+        } else {
+            visible = true;
+            proximo = kind === 'local'
+                ? retrato
+                : (localAnterior ? { ...retrato, localRetorno: localAnterior } : retrato);
+        }
+
         retratosEmDestaque.set(mesa, proximo);
         io.to(salaOverlayRetrato(mesa)).emit('portrait_overlay_state', proximo);
         if (typeof ack === 'function') ack({ ok: true, visible });
