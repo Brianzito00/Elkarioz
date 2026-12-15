@@ -3612,6 +3612,35 @@ function salvarFichaLocal() {
         carregarDadosNaTela(payload.dados);
     });
 
+    // PV/PM são sincronizados separadamente para não sobrescrever outros campos
+    // que estejam sendo editados na ficha aberta em outra tela.
+    socket.on('recursos_ficha_atualizados', payload => {
+        if (!payload || String(payload.idUnico) !== String(idUnicoFicha)) return;
+        const campos = {
+            'vida-atual': payload.hpAtual,
+            'vida-max': payload.hpMax,
+            'vida-temporaria': payload.hpTemporario,
+            'mana-atual': payload.mpAtual,
+            'mana-max': payload.mpMax,
+            'mana-temporaria': payload.mpTemporario
+        };
+        Object.entries(campos).forEach(([id, valor]) => {
+            if (valor !== undefined && valor !== null) {
+                const input = document.getElementById(id);
+                if (input) input.value = valor;
+            }
+        });
+        const vidaAtual = getValor('vida-atual'), vidaMax = getValor('vida-max');
+        const manaAtual = getValor('mana-atual'), manaMax = getValor('mana-max');
+        const vidaFill = document.getElementById('vida-fill');
+        const manaFill = document.getElementById('mana-fill');
+        if (vidaFill) vidaFill.style.width = Math.min((vidaAtual / (vidaMax || 1)) * 100, 100) + '%';
+        if (manaFill) manaFill.style.width = Math.min((manaAtual / (manaMax || 1)) * 100, 100) + '%';
+        atualizarIndicadorTemporario('vida-temp-trigger', getValor('vida-temporaria'), 'vida');
+        atualizarIndicadorTemporario('mana-temp-trigger', getValor('mana-temporaria'), 'mana');
+        atualizarEstadoRetratoVisual();
+    });
+
     socket.on('connect', () => { 
         conectarSalaJogador(); 
     });
