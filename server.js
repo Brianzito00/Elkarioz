@@ -190,15 +190,25 @@ io.on('connection', (socket) => {
     // Jogador altera a ficha e pede para salvar no HD do Servidor
     socket.on('salvar_ficha_db', (dadosDaFicha) => {
         if (!dadosDaFicha || !dadosDaFicha.idUnico) return;
-
         try {
-            // Abre o banco, coloca a ficha nova, fecha o banco
-            let banco = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
-            banco.fichas[dadosDaFicha.idUnico] = dadosDaFicha;
-            
-            // O null, 4 serve para deixar o JSON formatado bonitinho caso você abra no Bloco de Notas
-            fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4)); 
-            
+            const banco = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+            banco.fichas = banco.fichas || {};
+            banco.fichas[String(dadosDaFicha.idUnico)] = dadosDaFicha;
+            fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4));
+
+            const sala = String(dadosDaFicha.uidSala || '').trim().toUpperCase();
+            if (sala) {
+                if (!salas[sala]) salas[sala] = {};
+                salas[sala][String(dadosDaFicha.idUnico)] = dadosDaFicha;
+                io.emit('atualizarDados', { uid: sala, dados: dadosDaFicha });
+            }
+
+            // Atualiza a ficha original do jogador quando o Mestre edita pelo popup.
+            io.emit('ficha_atualizada', {
+                idUnico: String(dadosDaFicha.idUnico),
+                dados: dadosDaFicha,
+                origemSocket: socket.id
+            });
             console.log(`💾 Ficha atualizada no Banco: ${dadosDaFicha.charName || 'Desconhecido'}`);
         } catch (e) {
             console.error("Erro ao salvar no banco de dados:", e);
