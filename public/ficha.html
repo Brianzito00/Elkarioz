@@ -4613,13 +4613,17 @@ function salvarFichaLocal() {
             
             let safePN = p.n.replace(/'/g, "\\'");
             let attrTag = p.isCustom ? `<div style="font-family:'Roboto'; font-size:0.55rem; color:#888; margin-top:2px;">(${p.a.substring(0,3).toUpperCase()})</div>` : '';
-            let penTag = d.penalidadeAplicada ? `<div style="font-family:'Roboto'; font-size:0.6rem; color:#b71c1c; margin-top:2px; font-weight: 900;">(-${d.penalidadeAplicada} ARM)</div>` : '';
-            let bonusGrupo = calcularBonusGruposPericia(p.n);
+            let penTag = d.penalidadeAplicada ? `<div style="font-family:'Roboto'; font-size:0.6rem; color:#b71c1c; margin-top:2px; font-weight:900;">(-${d.penalidadeAplicada} ARM)</div>` : '';
+            // Modificador aplicado pelas condições ao teste desta perícia.
+            const ajusteCondicao = penalidadeCondicoesParaRolagem(p.n);
+            const condicaoTag = ajusteCondicao !== 0
+                ? `<div style="font-family:'Roboto';font-size:0.6rem;color:${ajusteCondicao < 0 ? '#b71c1c' : '#237a43'};margin-top:2px;font-weight:900;">(${ajusteCondicao > 0 ? '+' : ''}${ajusteCondicao} COND)</div>`
+                : '';
             let bonusTag = bonusGrupo !== 0 ? `<div class="bonus-pericia-tag">(${formatarValorBonus(bonusGrupo)} BÔNUS)</div>` : '';
 
             grid.innerHTML += `
                 <div class="pericia-card ${d.treinado ? 'treinado' : ''}" onclick="abrirModalPericia('${safePN}', ${p.isCustom})">
-                    <div class="pericia-header">${p.n} ${attrTag} ${penTag} ${bonusTag}</div>
+                    <div class="pericia-header">${p.n} ${attrTag} ${penTag} ${condicaoTag} ${bonusTag}</div>
                     <div class="pericia-roll-box" onclick="event.stopPropagation(); rolarDado('${safePN}', ${d.total})">
                         <img src="${DADO_IMG_URL}" class="icone-dado" style="margin-right:5px;"> <span>${d.total >= 0 ? '+'+d.total : d.total}</span>
                     </div>
