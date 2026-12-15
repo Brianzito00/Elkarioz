@@ -4151,13 +4151,22 @@ function salvarFichaLocal() {
         let bonusDefesaEquipamentos = 0;
         let penalidadeArmaduraTotal = 0;
 
-        dbInventario.forEach(i => { 
-            if(i.equipado) {
-                cargaAtual += (i.peso || 0); 
-                if (i.tipo === 'armadura') {
-                    bonusDefesaEquipamentos += (parseFloat(i.bonusDefesa) || 0);
-                    penalidadeArmaduraTotal += Math.abs(parseFloat(i.penalidadeArmadura) || 0);
-                }
+        dbInventario.forEach(i => {
+            if (!i) return;
+            const equipado = i.equipado === true || i.equipado === 1 || i.equipado === 'true';
+            if (!equipado) return;
+
+            cargaAtual += (parseFloat(i.peso) || 0);
+
+            // Compatibilidade com armaduras/escudos e fichas antigas recebidas do mestre.
+            const tipoItem = String(i.tipo || i.categoria || '').trim().toLowerCase()
+                .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+            const ehArmadura = ['armadura', 'escudo', 'protecao', 'protecoes'].includes(tipoItem);
+            if (ehArmadura) {
+                const bonusDefesa = i.bonusDefesa ?? i.defesa ?? i.def ?? i.bonus ?? 0;
+                const penalidadeArmadura = i.penalidadeArmadura ?? i.penalidade ?? 0;
+                bonusDefesaEquipamentos += (parseFloat(bonusDefesa) || 0);
+                penalidadeArmaduraTotal += Math.abs(parseFloat(penalidadeArmadura) || 0);
             }
         }); 
         
