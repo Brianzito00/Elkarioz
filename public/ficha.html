@@ -2138,6 +2138,7 @@
             .recurso-temp-acoes { grid-template-columns: minmax(0,1fr); }
         }
 
+body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entrar-label{display:none!important}
 </style>
     <!-- Paleta pergaminho: tema visual separado, sem mudanças nas mecânicas -->
     <link rel="stylesheet" href="tema_pergaminho_elkarioz.css">
@@ -3114,8 +3115,10 @@
 
     // Cada ficha mantém um UID numérico fixo de quatro dígitos.
     // Identificadores longos de versões antigas recebem um novo UID automaticamente.
-    let idUnicoFicha = garantirUidFicha(localStorage.getItem('rpg_id_ficha'));
-    localStorage.setItem('rpg_id_ficha', idUnicoFicha);
+    const modoVisualizacaoMestre = new URLSearchParams(window.location.search).has('visualizar');
+    const uidVisualizado = new URLSearchParams(window.location.search).get('visualizar');
+    let idUnicoFicha = modoVisualizacaoMestre ? String(uidVisualizado || '') : garantirUidFicha(localStorage.getItem('rpg_id_ficha'));
+    if (!modoVisualizacaoMestre) localStorage.setItem('rpg_id_ficha', idUnicoFicha);
     atualizarUidNaTela();
 
     let socket;
@@ -3236,6 +3239,18 @@
     }, 5000);
 
     window.onload = () => {
+        if (modoVisualizacaoMestre) {
+            document.body.classList.add('modo-visualizacao-mestre');
+            document.title = 'Ficha do Jogador — Visualização do Mestre';
+            socket.emit('pedir_ficha_db', idUnicoFicha, (dadosDoBanco) => {
+                if (dadosDoBanco) carregarDadosNaTela(dadosDoBanco);
+                else document.getElementById('char-name-input').value = 'Ficha não encontrada';
+                iniciarSistemas('');
+                document.querySelectorAll('input,textarea,select').forEach(el => el.disabled = true);
+                document.querySelectorAll('button').forEach(el => { if (!el.classList.contains('tab-btn')) el.disabled = true; });
+            });
+            return;
+        }
         let dadosImportadosPendentes = null;
         const importacaoPendente = sessionStorage.getItem('rpgFichaImportacaoPendente') === '1';
 
