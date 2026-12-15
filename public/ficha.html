@@ -3582,6 +3582,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     });
 
     function conectarSalaJogador() {
+        if (modoVisualizacaoMestre) return;
         let sala = document.getElementById('uid-input').value.trim().toUpperCase();
         let btn = document.getElementById('btn-entrar-label');
         
