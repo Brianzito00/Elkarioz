@@ -4170,15 +4170,19 @@ function salvarFichaLocal() {
 
             cargaAtual += (parseFloat(i.peso) || 0);
 
-            // Reconhece armaduras/escudos mesmo quando o catálogo antigo salva
-            // a categoria em outro campo ou informa a Defesa sem tipo explícito.
-            const tipoItem = String(i.tipo || i.categoria || i.subtipo || '').trim().toLowerCase()
-                .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+            // O inventário antigo pode manter "comum" em tipo e salvar
+            // "armadura" em categoria/subtipo. Verificamos todos os campos.
+            const normalizarTipoItem = valor => String(valor || '').trim().toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const tiposItem = [i.tipo, i.categoria, i.subtipo, i.tipoItem, i.aba]
+                .map(normalizarTipoItem).filter(Boolean);
             const bonusDefesa = i.bonusDefesa ?? i.defesa ?? i.def ?? i.bonus ?? i.defesaBonus ?? 0;
-            const penalidadeArmadura = i.penalidadeArmadura ?? i.penalidade ?? 0;
-            const temBonusDefesa = bonusDefesa !== '' && Number.isFinite(Number(bonusDefesa)) && Number(bonusDefesa) !== 0;
-            const ehArmadura = ['armadura', 'escudo', 'protecao', 'protecoes', 'armaduras'].includes(tipoItem)
-                || (temBonusDefesa && !['arma', 'corpo', 'dist', 'consumivel', 'municao'].includes(tipoItem));
+            const penalidadeArmadura = i.penalidadeArmadura ?? i.penalidade ?? i.pen ?? 0;
+            const nomeItem = String(i.nome || '').trim().toLowerCase();
+            const nomeCatalogoArmadura = Object.keys(catalogoArmaduras || {}).some(nome => nome.toLowerCase() === nomeItem);
+            const ehArmadura = tiposItem.some(tipo => ['armadura', 'armaduras', 'escudo', 'escudos', 'protecao', 'protecoes'].includes(tipo))
+                || nomeCatalogoArmadura
+                || (Math.abs(Number(penalidadeArmadura) || 0) > 0 && !tiposItem.some(tipo => ['corpo', 'dist', 'arma', 'municao', 'consumivel'].includes(tipo)));
             if (ehArmadura) {
                 bonusDefesaEquipamentos += (parseFloat(bonusDefesa) || 0);
                 penalidadeArmaduraTotal += Math.abs(parseFloat(penalidadeArmadura) || 0);
