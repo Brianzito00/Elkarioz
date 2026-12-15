@@ -77,8 +77,10 @@ io.on('connection', (socket) => {
         }
 
         // Atualiza o estado da sala e sincroniza PV/PM entre jogador e mestre.
-        salas[salaUpper][data.dados.idUnico] = dadosAtualizados;
-        data = { ...data, dados: dadosAtualizados };
+        const idFichaAtualizada = String(data.dados.idUnico);
+        const fichaEmMemoria = salas[salaUpper][idFichaAtualizada] || {};
+        salas[salaUpper][idFichaAtualizada] = { ...fichaEmMemoria, ...dadosAtualizados };
+        data = { ...data, uid: salaUpper, dados: salas[salaUpper][idFichaAtualizada] };
 
         // Mantém os recursos no banco mesmo quando a atualização veio do fluxo ao vivo.
         try {
@@ -89,7 +91,7 @@ io.on('connection', (socket) => {
             banco.fichas[idFicha] = {
                 ...fichaAnterior,
                 ...dadosAtualizados,
-                uidSala: fichaAnterior.uidSala || salaUpper
+                uidSala: salaUpper
             };
             fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4));
         } catch (erroBanco) {
@@ -236,14 +238,22 @@ io.on('connection', (socket) => {
             if ((!Number.isFinite(defesaNova) || defesaNova === 0) && Number.isFinite(defesaAnterior) && defesaAnterior > 0) {
                 dadosDaFicha.defesa = defesaAnterior;
             }
-            banco.fichas[String(dadosDaFicha.idUnico)] = dadosDaFicha;
+            const sala = String(dadosDaFicha.uidSala || fichaAnterior.uidSala || '').trim().toUpperCase();
+            const fichaCompleta = {
+                ...fichaAnterior,
+                ...dadosDaFicha,
+                uidSala: sala || fichaAnterior.uidSala || ''
+            };
+            banco.fichas[String(dadosDaFicha.idUnico)] = fichaCompleta;
             fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4));
 
-            const sala = String(dadosDaFicha.uidSala || '').trim().toUpperCase();
             if (sala) {
                 if (!salas[sala]) salas[sala] = {};
-                salas[sala][String(dadosDaFicha.idUnico)] = dadosDaFicha;
-                io.emit('atualizarDados', { uid: sala, dados: dadosDaFicha });
+                salas[sala][String(dadosDaFicha.idUnico)] = {
+                    ...(salas[sala][String(dadosDaFicha.idUnico)] || {}),
+                    ...fichaCompleta
+                };
+                io.emit('atualizarDados', { uid: sala, dados: salas[sala][String(dadosDaFicha.idUnico)] });
             }
 
             // Sincroniza somente PV/PM nas outras telas, inclusive no popup do Mestre.
@@ -260,9 +270,10 @@ io.on('connection', (socket) => {
             });
 
             // Atualiza a ficha original do jogador quando o Mestre edita pelo popup.
-            io.emit('ficha_atualizada', {
+            socket.broadcast.emit('ficha_atualizada', {
                 idUnico: String(dadosDaFicha.idUnico),
-                dados: dadosDaFicha,
+                uidSala: sala,
+                dados: fichaCompleta,
                 origemSocket: socket.id
             });
             console.log(`💾 Ficha atualizada no Banco: ${dadosDaFicha.charName || 'Desconhecido'}`);
@@ -280,7 +291,8 @@ io.on('connection', (socket) => {
             const ficha=banco.fichas[id];if(!ficha){if(typeof ack==='function')ack({ok:false,error:'Ficha do jogador não encontrada no banco.'});return;}
             ficha.condicoesAtivas=payload.condicoes.slice(0,30);banco.fichas[id]=ficha;fs.writeFileSync(dbPath,JSON.stringify(banco,null,4));
             if(!salas[uid])salas[uid]={};salas[uid][id]=ficha;
-            io.emit('atualizarDados',{uid,dados:ficha});io.emit('ficha_atualizada',{idUnico:id,dados:ficha,origemSocket:socket.id});
+            if(!salas[uid])salas[uid]={};salas[uid][id]={...(salas[uid][id]||{}),...ficha};
+            io.emit('atualizarDados',{uid,dados:salas[uid][id]});io.emit('ficha_atualizada',{idUnico:id,uidSala:uid,dados:ficha,origemSocket:socket.id});
             if(typeof ack==='function')ack({ok:true,condicoes:ficha.condicoesAtivas});
         }catch(error){console.error('Erro ao aplicar condição:',error);if(typeof ack==='function')ack({ok:false,error:'Falha ao salvar a condição.'});}
     });
