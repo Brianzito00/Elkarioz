@@ -232,6 +232,20 @@ io.on('connection', (socket) => {
         }
     });
 
+
+    socket.on('definir_condicoes_jogador', (payload = {}, ack) => {
+        try {
+            const uid=String(payload.uid||'').trim().toUpperCase(),id=String(payload.idUnico||'').trim();
+            if(!uid||!id||!Array.isArray(payload.condicoes)){if(typeof ack==='function')ack({ok:false,error:'Dados da condição inválidos.'});return;}
+            const banco=JSON.parse(fs.readFileSync(dbPath,'utf8'));banco.fichas=banco.fichas||{};
+            const ficha=banco.fichas[id];if(!ficha){if(typeof ack==='function')ack({ok:false,error:'Ficha do jogador não encontrada no banco.'});return;}
+            ficha.condicoesAtivas=payload.condicoes.slice(0,30);banco.fichas[id]=ficha;fs.writeFileSync(dbPath,JSON.stringify(banco,null,4));
+            if(!salas[uid])salas[uid]={};salas[uid][id]=ficha;
+            io.emit('atualizarDados',{uid,dados:ficha});io.emit('ficha_atualizada',{idUnico:id,dados:ficha,origemSocket:socket.id});
+            if(typeof ack==='function')ack({ok:true,condicoes:ficha.condicoesAtivas});
+        }catch(error){console.error('Erro ao aplicar condição:',error);if(typeof ack==='function')ack({ok:false,error:'Falha ao salvar a condição.'});}
+    });
+
     // Jogador abre a aba do navegador e o código pede a ficha de volta
     socket.on('pedir_ficha_db', (idUnico, callback) => {
         if (!idUnico) {
