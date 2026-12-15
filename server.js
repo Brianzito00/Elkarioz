@@ -68,8 +68,17 @@ io.on('connection', (socket) => {
         let salaUpper = data.uid.trim().toUpperCase();
         if (!salas[salaUpper]) salas[salaUpper] = {};
         
-        // Atualiza a "foto do momento" da sala
-        salas[salaUpper][data.dados.idUnico] = data.dados;
+        // Preserva a Defesa já conhecida se uma atualização parcial vier zerada.
+        const dadosAtualizados = { ...data.dados };
+        const defesaRecebida = Number(dadosAtualizados.defesa);
+        const defesaAtual = Number(salas[salaUpper][data.dados.idUnico]?.defesa);
+        if ((!Number.isFinite(defesaRecebida) || defesaRecebida === 0) && Number.isFinite(defesaAtual) && defesaAtual > 0) {
+            dadosAtualizados.defesa = defesaAtual;
+        }
+
+        // Atualiza a "foto do momento" da sala sem apagar a Defesa.
+        salas[salaUpper][data.dados.idUnico] = dadosAtualizados;
+        data = { ...data, dados: dadosAtualizados };
 
         // Grita no alto-falante para todos na sala atualizarem suas telas
         io.emit('atualizarDados', data);
@@ -193,6 +202,14 @@ io.on('connection', (socket) => {
         try {
             const banco = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
             banco.fichas = banco.fichas || {};
+            const fichaAnterior = banco.fichas[String(dadosDaFicha.idUnico)] || {};
+            const defesaNova = Number(dadosDaFicha.defesa);
+            const defesaAnterior = Number(fichaAnterior.defesa);
+            // Uma edição de outro campo não pode apagar a Defesa já registrada.
+            // Só aceita zero quando não havia um valor anterior válido.
+            if ((!Number.isFinite(defesaNova) || defesaNova === 0) && Number.isFinite(defesaAnterior) && defesaAnterior > 0) {
+                dadosDaFicha.defesa = defesaAnterior;
+            }
             banco.fichas[String(dadosDaFicha.idUnico)] = dadosDaFicha;
             fs.writeFileSync(dbPath, JSON.stringify(banco, null, 4));
 
