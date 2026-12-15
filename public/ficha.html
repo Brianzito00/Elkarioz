@@ -4140,7 +4140,7 @@ function salvarFichaLocal() {
                 uid: uidAtual, 
                 dados: {
                     ...lerCampos(),
-                    defesa: (getValor('defesa-personagem') || 0) + bonusDefesaEquipamentos
+                    defesa: getValor('defesa-personagem') || 0
                 } 
             });
         }
