@@ -1866,10 +1866,13 @@
         .player-card-recurso .bar-fill{border-radius:20px}
         .player-card-outrolado .fill-hp{background-color:#a83e37}
         .player-card-outrolado .fill-mp{background-color:#477b91}
-        .condicao-tags-card{display:flex;flex-wrap:wrap;gap:6px}
-        .condicao-tag-card{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 10px;border:1px solid rgba(139,75,48,.3);border-radius:20px;background:linear-gradient(135deg,#78432f,#593323);color:#fff4df;font:800 .65rem 'Roboto',sans-serif;box-shadow:0 2px 5px rgba(55,31,19,.12)}
-        .btn-remover-condicao-card{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:14px;line-height:1;cursor:pointer}
-        .btn-remover-condicao-card:hover{background:#fff;color:#7a3028}
+        .condicao-tags-card{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:9px 10px 10px;border:1px solid rgba(145,108,66,.28);border-radius:10px;background:linear-gradient(145deg,rgba(255,250,240,.88),rgba(237,225,205,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+        .condicao-tags-card:empty{display:none}
+        .condicao-tags-card::before{content:"CONDIÇÕES ATIVAS";flex:0 0 100%;color:#94744f;font:900 .55rem 'Roboto',sans-serif;letter-spacing:.14em;margin-bottom:1px}
+        .condicao-tag-card{display:inline-flex;align-items:center;gap:7px;min-height:27px;padding:4px 5px 4px 10px;border:1px solid rgba(139,90,43,.27);border-left:3px solid #a45b43;border-radius:7px;background:linear-gradient(135deg,#fffaf0,#f0e2ca);color:#5a3b27;font:800 .66rem 'Roboto',sans-serif;letter-spacing:.015em;box-shadow:0 1px 3px rgba(55,31,19,.08);transition:background .16s ease,border-color .16s ease,transform .16s ease}
+        .condicao-tag-card:hover{background:#fffdf7;border-color:rgba(139,90,43,.5);transform:translateY(-1px)}
+        .btn-remover-condicao-card{width:19px;height:19px;flex:0 0 19px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(139,90,43,.18);border-radius:5px;background:rgba(120,75,48,.08);color:#94604b;font:700 14px/1 'Roboto',sans-serif;cursor:pointer;transition:background .16s ease,color .16s ease,border-color .16s ease}
+        .btn-remover-condicao-card:hover{background:#8d4034;border-color:#8d4034;color:#fff}
         .btn-abrir-ficha-jogador{min-height:38px;padding:9px 12px;border:1px solid #79502f;border-radius:9px;background:linear-gradient(135deg,#865632,#674027);color:#fff8e9;font:900 .78rem 'Roboto',sans-serif;letter-spacing:.045em;box-shadow:0 3px 7px rgba(66,40,22,.17),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
         .btn-abrir-ficha-jogador:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 5px 11px rgba(66,40,22,.22)}
         .btn-kick{top:7px;right:8px;width:22px;height:22px;border:1px solid rgba(139,90,43,.22);border-radius:7px;background:rgba(255,248,235,.88);color:#985044;font-size:1.15rem;line-height:1}
