@@ -13,6 +13,7 @@
     body { font-family:'Cinzel',Georgia,serif;color:var(--pergaminho); }
     .inspection {
       position:fixed;inset:0;display:grid;place-items:center;
+      overflow-y:auto;overscroll-behavior:contain;
       opacity:0;visibility:hidden;pointer-events:none;
       transition:opacity .42s ease,visibility 0s linear .42s;
       isolation:isolate;
@@ -160,12 +161,13 @@
     .caption::after { content:"";margin-top:5px;width:clamp(100px,21vw,270px);height:2px;background:linear-gradient(90deg,transparent,#d1ac75,transparent); }
     .setup {
       position:fixed;inset:0;display:grid;place-items:center;padding:20px;
+      overflow-y:auto;overscroll-behavior:contain;
       background:radial-gradient(circle,#503229,#1a120f);
       font:700 1rem 'Roboto',sans-serif;
     }
     .setup[hidden] { display:none; }
     .setup-card {
-      width:min(95vw,440px);padding:26px;
+      width:min(95vw,440px);max-height:calc(100vh - 40px);overflow-y:auto;overscroll-behavior:contain;padding:26px;
       background:#f6ebd8;color:var(--vinho);border:2px solid #b99b77;
       border-radius:18px;box-shadow:0 22px 48px rgba(0,0,0,.36);
     }
