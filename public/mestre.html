@@ -1916,7 +1916,18 @@
     <link rel="stylesheet" href="dice-elkarioz.css?v=2">
     <script src="d10-elkarioz.js?v=1"></script>
 
-</head>
+<style>
+        .gm-calculadora { flex: 0 0 auto; margin-top: 12px; padding: 12px; border: 1px solid var(--gm-border, #8b5a2b); border-radius: 13px; background: rgba(8,8,11,.82); color: var(--gm-text, #eee); }
+        .gm-calculadora-titulo { display:flex; align-items:center; justify-content:space-between; color:var(--gm-text,#eee); font:900 .72rem 'Roboto',sans-serif; letter-spacing:.12em; }
+        .gm-calculadora-titulo button { border:1px solid var(--gm-border,#555); border-radius:7px; background:#151519; color:#d1d5db; cursor:pointer; font-size:1rem; padding:3px 9px; }
+        .gm-calculadora-display { min-height:42px; margin:9px 0; padding:7px 10px; display:flex; align-items:center; justify-content:flex-end; overflow-wrap:anywhere; border:1px solid var(--gm-border,#444); border-radius:8px; background:#050507; color:var(--gm-green,#86efac); font:900 1.45rem 'Roboto',sans-serif; }
+        .gm-calculadora-campos { display:grid; grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr); gap:6px; }
+        .gm-calculadora-campos input,.gm-calculadora-campos select { width:100%; min-width:0; padding:9px 5px; border:1px solid var(--gm-border,#555); border-radius:7px; background:#101014; color:#f4f4f5; text-align:center; font:700 .9rem 'Roboto',sans-serif; }
+        .gm-calculadora-calcular { width:100%; margin-top:8px; padding:9px; border:1px solid rgba(52,211,153,.5); border-radius:8px; background:rgba(5,150,105,.2); color:#d1fae5; font:900 .7rem 'Roboto',sans-serif; letter-spacing:.1em; cursor:pointer; }
+        .gm-calculadora-calcular:hover { background:rgba(5,150,105,.36); }
+        @media (max-width:800px) { .gm-calculadora { margin-bottom:4px; } }
+        </style>
+        </head>
 <body>
 <div class="modal-ficha-jogador" id="modal-ficha-jogador" onclick="if(event.target===this)fecharFichaJogador()"><div class="modal-ficha-jogador-painel modal-ficha-iframe-painel"><button class="modal-ficha-fechar" onclick="fecharFichaJogador()">×</button><iframe id="iframe-ficha-jogador" title="Ficha do jogador" src="about:blank"></iframe></div></div>
 
@@ -1980,6 +1991,18 @@
                     <button type="button" class="iniciativa-acao iniciativa-acao-perigo" onclick="limparIniciativa()" title="Limpar toda a ordem" aria-label="Limpar ordem de turnos">⌫</button>
                 </div>
                 <div id="lista-iniciativa"></div>
+                <section class="gm-calculadora" aria-label="Calculadora do mestre">
+                    <div class="gm-calculadora-titulo"><span>CALCULADORA</span><button type="button" onclick="limparCalculadoraMestre()" title="Limpar calculadora" aria-label="Limpar calculadora">⌫</button></div>
+                    <div class="gm-calculadora-display" id="gm-calculadora-resultado" aria-live="polite">0</div>
+                    <div class="gm-calculadora-campos">
+                        <input type="number" step="any" id="gm-calculadora-a" placeholder="Valor 1" aria-label="Primeiro valor">
+                        <select id="gm-calculadora-operacao" aria-label="Operação">
+                            <option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option>
+                        </select>
+                        <input type="number" step="any" id="gm-calculadora-b" placeholder="Valor 2" aria-label="Segundo valor">
+                    </div>
+                    <button type="button" class="gm-calculadora-calcular" onclick="calcularMestre()">CALCULAR</button>
+                </section>
             </div>
         </aside>
 
@@ -4277,5 +4300,23 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharCatalogoCondic
 
 
 </script>
-</body>
+<script>
+        function calcularMestre() {
+            const aEl=document.getElementById('gm-calculadora-a'), bEl=document.getElementById('gm-calculadora-b');
+            const out=document.getElementById('gm-calculadora-resultado'), op=document.getElementById('gm-calculadora-operacao').value;
+            if(aEl.value.trim()==='' || bEl.value.trim()===''){out.textContent='Preencha os valores';return;}
+            const a=Number(aEl.value), b=Number(bEl.value);
+            if(!Number.isFinite(a)||!Number.isFinite(b)){out.textContent='Valores inválidos';return;}
+            if(op==='/' && b===0){out.textContent='Não é possível dividir por zero';return;}
+            const result=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
+            out.textContent=Number.isFinite(result)?String(Number(result.toFixed(8))):'Resultado inválido';
+        }
+        function limparCalculadoraMestre() {
+            document.getElementById('gm-calculadora-a').value='';
+            document.getElementById('gm-calculadora-b').value='';
+            document.getElementById('gm-calculadora-operacao').value='+';
+            document.getElementById('gm-calculadora-resultado').textContent='0';
+        }
+        </script>
+        </body>
 </html>
