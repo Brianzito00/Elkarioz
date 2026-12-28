@@ -6427,7 +6427,7 @@ function salvarFichaLocal() {
             let corCategoriaLog = "";
 
             if (currentRollData.isGradualTest) {
-                const total=currentRollData.resultadoAtributo+currentRollData.resultadoPericia+(Number(currentRollData.bonus)||0)+penalidadeCondicoesParaRolagem(nome);
+                const total=currentRollData.resultadoAtributo+currentRollData.resultadoPericia+(Number(currentRollData.bonus)||0);
                 resultadoLog=total;detalhesLog='Atributo d'+currentRollData.dadoAtributo+': '+currentRollData.resultadoAtributo+' + Perícia d'+currentRollData.dadoPericia+': '+currentRollData.resultadoPericia+(currentRollData.bonus?' + Bônus: '+currentRollData.bonus:'');tipoCategoriaLog='TESTE';corCategoriaLog='#111';box.style.borderColor=corCategoriaLog;
                 finalHtml='<span class="pop-pericia-nome">'+nome+'</span><span class="pop-total">'+total+'</span><div class="pop-categoria-badge" style="background:#111">TESTE</div><br><span class="pop-detalhes">'+detalhesLog+'</span><br><small class="pop-hint">Clique na tela para fechar</small>';
             } else if (currentRollData.isDano) {
