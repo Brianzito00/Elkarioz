@@ -2153,7 +2153,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         #toast-container .toast-entry .log-roll-name { color:#5c3a21 !important; font:900 .95rem 'Cinzel',serif !important; text-transform:uppercase; border-bottom:1px dashed rgba(0,0,0,.14); padding-bottom:6px; }
         #toast-container .toast-entry .log-result { text-shadow:none !important; filter:none !important; font-family:'Cinzel',serif !important; }
         #toast-container .toast-entry .log-details { color:#444 !important; font:normal .8rem 'Roboto',sans-serif !important; }
-.ficha-condicoes-ativas{margin:12px 0;padding:12px 15px;border:1px solid #b99a6c;border-radius:10px;background:linear-gradient(145deg,#fff8e9,#ead9ba);color:#4a3020}.ficha-condicoes-ativas h3{margin:0 0 8px;font:900 .8rem 'Cinzel',serif;color:#7a3925;letter-spacing:.06em}.ficha-condicoes-tags{display:flex;flex-wrap:wrap;gap:7px}.ficha-condicao-tag{padding:5px 9px;border-radius:20px;background:#6d3829;color:#fff0d4;font:800 .7rem 'Roboto',sans-serif}.ficha-condicoes-vazia{font-size:.76rem;color:#8b755a;font-style:italic}</style>
+.ficha-condicoes-ativas{margin:12px 0;padding:12px 15px;border:1px solid #b99a6c;border-radius:10px;background:linear-gradient(145deg,#fff8e9,#ead9ba);color:#4a3020}.ficha-condicoes-ativas h3{margin:0 0 8px;font:900 .8rem 'Cinzel',serif;color:#7a3925;letter-spacing:.06em}.ficha-condicoes-tags{display:flex;flex-wrap:wrap;gap:7px}.ficha-condicao-tag{padding:5px 9px;border-radius:20px;background:#6d3829;color:#fff0d4;font:800 .7rem 'Roboto',sans-serif}.ficha-condicoes-vazia{font-size:.76rem;color:#8b755a;font-style:italic}.atributo-gradual{gap:7px;padding:10px 7px}.atributo-gradual label{font-size:.85rem}.dado-seletor{width:58px;height:58px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}.dado-seletor svg{width:100%;height:100%}.atributo-gradual select{width:100%;border:1px solid #8b5a2b;border-radius:5px;background:#f7ecd7;color:#30231b;font-weight:800;text-align:center;padding:4px}.pericia-roll-box .dado-mini{width:32px;height:32px;display:inline-block;vertical-align:middle;margin-right:5px}.dado-mini svg{width:100%;height:100%}</style>
     <!-- Paleta pergaminho: tema visual separado, sem mudanças nas mecânicas -->
     <link rel="stylesheet" href="tema_pergaminho_elkarioz.css">
     <link rel="stylesheet" href="overlay-retrato-ficha.css">
@@ -2297,16 +2297,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     <div id="tab-principal" class="tab-content active">
         <div class="main-layout">
             
-            <div class="sidebar-atributos">
-                <div class="atributo-box"><label onclick="rolarDado('FOR', getValor('forca'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> FOR</label><input type="number" id="forca" value="0" oninput="recalcularTudo()"></div>
-                <div class="atributo-box"><label onclick="rolarDado('AGI', getValor('agilidade'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> AGI</label><input type="number" id="agilidade" value="0" oninput="recalcularTudo()"></div>
-                <div class="atributo-box"><label onclick="rolarDado('VIG', getValor('vigor'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> VIG</label><input type="number" id="vigor" value="0" oninput="recalcularTudo()"></div>
-                <div class="atributo-box"><label onclick="rolarDado('INT', getValor('intelecto'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> INT</label><input type="number" id="intelecto" value="0" oninput="recalcularTudo()"></div>
-                <div class="atributo-box"><label onclick="rolarDado('SAB', getValor('sabedoria'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> SAB</label><input type="number" id="sabedoria" value="0" oninput="recalcularTudo()"></div>
-                <div class="atributo-box"><label onclick="rolarDado('CAR', getValor('carisma'))"><img src="https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y" class="icone-dado"> CAR</label><input type="number" id="carisma" value="0" oninput="recalcularTudo()"></div>
-            </div>
-
-            <div class="conteudo-principal">
+            <div class="sidebar-atributos"><div class="atributo-box atributo-gradual"><label>FOR</label><button type="button" class="dado-seletor" id="visual-forca" onclick="rolarTesteAtributo('forca','FOR')"></button><select id="dado-forca" onchange="atualizarIconeAtributo('forca'); salvarFichaLocal()"><option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div><div class="atributo-box atributo-gradual"><label>AGI</label><button type="button" class="dado-seletor" id="visual-agilidade" onclick="rolarTesteAtributo('agilidade','AGI')"></button><select id="dado-agilidade" onchange="atualizarIconeAtributo('agilidade'); salvarFichaLocal()"><option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div><div class="atributo-box atributo-gradual"><label>VIG</label><button type="button" class="dado-seletor" id="visual-vigor" onclick="rolarTesteAtributo('vigor','VIG')"></button><select id="dado-vigor" onchange="atualizarIconeAtributo('vigor'); salvarFichaLocal()"><option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div><div class="atributo-box atributo-gradual"><label>INT</label><button type="button" class="dado-seletor" id="visual-intelecto" onclick="rolarTesteAtributo('intelecto','INT')"></button><select id="dado-intelecto" onchange="atualizarIconeAtributo('intelecto'); salvarFichaLocal()"><option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div><div class="atributo-box atributo-gradual"><label>PRE</label><button type="button" class="dado-seletor" id="visual-presenca" onclick="rolarTesteAtributo('presenca','PRE')"></button><select id="dado-presenca" onchange="atualizarIconeAtributo('presenca'); salvarFichaLocal()"><option value="4">d4</option><option value="6">d6</option><option value="8">d8</option><option value="10">d10</option><option value="12">d12</option></select></div><input type="hidden" id="forca" value="0"><input type="hidden" id="agilidade" value="0"><input type="hidden" id="vigor" value="0"><input type="hidden" id="intelecto" value="0"><input type="hidden" id="sabedoria" value="0"><input type="hidden" id="carisma" value="0"></div><div class="conteudo-principal">
 
                 <input type="hidden" id="vida-temporaria" value="0">
                 <input type="hidden" id="mana-temporaria" value="0">
@@ -2699,7 +2690,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         <h3 class="section-title" id="mp-nome">Perícia</h3>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding: 15px; background:rgba(0,0,0,0.05); border-radius:6px; border:1px solid #c8b99e;">
             <span style="font-size: 1rem; font-weight:bold; font-family:'Roboto'; color:#3e2723;">Treinado na Perícia?</span>
-            <input type="checkbox" id="mp-treinado" onchange="salvarPericia()" style="transform: scale(1.8); cursor:pointer;">
+            <select id="mp-grau" onchange="salvarPericia()" class="form-input" style="width:190px;"><option value="4">Não treinado · d4</option><option value="6">Praticante · d6</option><option value="8">Experiente · d8</option><option value="10">Referência · d10</option><option value="12">Especialista · d12</option></select>
         </div>
         <div class="input-wrapper" style="margin-bottom:20px; align-items:center;">
             <label style="font-size: 0.9rem;">Bônus Extra Temporário:</label>
@@ -3148,7 +3139,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
         socket = { on: function(){}, emit: function(){} };
     }
     
-    const DADO_IMG_URL = "https://blogger.googleusercontent.com/img/a/AVvXsEiftVk-yKnWxfthjGdnwF6awfHwHWNWsmhyKK4zNCLhhQkGaZrFRK6ccqywzrKpCZfj5XjphjWdPu0SlYHO1P4V3qxS1IOODUZ57HsAF8L5MhsYp-TUmIWnzJW97I18ccNp0DwiT6yoAL7acHi-cWVd0gAOFLAzGbaWFhuF9jwM5P9iJUs2S04wU8Xern4Y";
+    const DADO_IMG_URL = "";
     
     const catalogoArmaduras = {
         "Armadura acolchoada": { def: 1, pen: 0, esp: 2 },
@@ -3178,20 +3169,20 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
     });
 
     const listaPericiasBase = [
-        {n:'Acrobacia',a:'agilidade'},{n:'Adestramento',a:'carisma'},{n:'Arcanismo',a:'intelecto'},
-        {n:'Atletismo',a:'forca'},{n:'Atuação',a:'carisma'},{n:'Cavalgar',a:'agilidade'},
-        {n:'Conhecimento',a:'intelecto'},{n:'Cura',a:'sabedoria'},{n:'Diplomacia',a:'carisma'},
-        {n:'Enganação',a:'carisma'},{n:'Fortitude',a:'vigor'},{n:'Furtividade',a:'agilidade'},
-        {n:'Guerra',a:'intelecto'},{n:'Iniciativa',a:'agilidade'},{n:'Intimidação',a:'carisma'},
-        {n:'Intuição',a:'sabedoria'},{n:'Investigação',a:'intelecto'},{n:'Jogatina',a:'carisma'},
+        {n:'Acrobacia',a:'agilidade'},{n:'Adestramento',a:'presenca'},{n:'Arcanismo',a:'intelecto'},
+        {n:'Atletismo',a:'forca'},{n:'Atuação',a:'presenca'},{n:'Cavalgar',a:'agilidade'},
+        {n:'Conhecimento',a:'intelecto'},{n:'Cura',a:'intelecto'},{n:'Diplomacia',a:'presenca'},
+        {n:'Enganação',a:'presenca'},{n:'Fortitude',a:'vigor'},{n:'Furtividade',a:'agilidade'},
+        {n:'Guerra',a:'intelecto'},{n:'Iniciativa',a:'agilidade'},{n:'Intimidação',a:'presenca'},
+        {n:'Intuição',a:'intelecto'},{n:'Investigação',a:'intelecto'},{n:'Jogatina',a:'presenca'},
         {n:'Ladinagem',a:'agilidade'},{n:'Luta',a:'forca'},{n:'Misticismo',a:'intelecto'},
-        {n:'Nobreza',a:'intelecto'},{n:'Percepção',a:'sabedoria'},{n:'Pilotagem',a:'agilidade'},
-        {n:'Pontaria',a:'agilidade'},{n:'Reflexos',a:'agilidade'},{n:'Religião',a:'sabedoria'},
-        {n:'Sobrevivência',a:'sabedoria'},{n:'Vontade',a:'sabedoria'}
+        {n:'Nobreza',a:'intelecto'},{n:'Percepção',a:'intelecto'},{n:'Pilotagem',a:'agilidade'},
+        {n:'Pontaria',a:'agilidade'},{n:'Reflexos',a:'agilidade'},{n:'Religião',a:'intelecto'},
+        {n:'Sobrevivência',a:'intelecto'},{n:'Vontade',a:'intelecto'}
     ];
     
     let dbPericias = {}; 
-    listaPericiasBase.forEach(p => { dbPericias[p.n] = {treinado: false, bonus: 0, total: 0} });
+    listaPericiasBase.forEach(p => { dbPericias[p.n] = {treinado:false,grau:4,bonus:0,total:0}; });
     let mostrarSomentePericiasTreinadas = localStorage.getItem('rpgFiltroPericiasTreinadas') === '1';
     
     let dbPericiasCustom = []; 
@@ -3253,6 +3244,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
 
 
     window.onload = () => {
+        ['forca','agilidade','vigor','intelecto','presenca'].forEach(atualizarIconeAtributo);
         if (modoVisualizacaoMestre) {
             document.body.classList.add('modo-visualizacao-mestre');
             document.title = 'Ficha do Jogador — Visualização do Mestre';
@@ -3437,6 +3429,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             document.getElementById('intelecto').value = j.attr ? j.attr.int : (j.intelecto || 0);
             document.getElementById('sabedoria').value = j.attr ? j.attr.sab : (j.sabedoria || 0);
             document.getElementById('carisma').value = j.attr ? j.attr.car : (j.carisma || 0);
+            const dadosSalvos=j.dadosAtributos||{};['forca','agilidade','vigor','intelecto','presenca'].forEach(id=>{const el=document.getElementById('dado-'+id);if(el)el.value=String(DADOS_GRADUAIS.includes(Number(dadosSalvos[id]))?Number(dadosSalvos[id]):4);atualizarIconeAtributo(id);});
             
             const vidaTemporariaCarregada = Math.max(0, parseFloat(j.hpTemporario ?? j.vidaTemporaria ?? 0) || 0);
             const manaTemporariaCarregada = Math.max(0, parseFloat(j.mpTemporario ?? j.manaTemporaria ?? 0) || 0);
@@ -3463,6 +3456,7 @@ body.modo-visualizacao-mestre #uid-input,body.modo-visualizacao-mestre #btn-entr
             atualizarEstadoRetratoVisual();
 
             if (j.dbPericias) dbPericias = j.dbPericias;
+            Object.values(dbPericias||{}).forEach(d=>{if(d){d.grau=DADOS_GRADUAIS.includes(Number(d.grau))?Number(d.grau):(d.treinado?6:4);d.treinado=d.grau>4;}});
             dbPericiasCustom = Array.isArray(j.dbPericiasCustom) ? j.dbPericiasCustom : [];
             dbBonusPericias = Array.isArray(j.dbBonusPericias)
                 ? j.dbBonusPericias.map((grupo, indice) => ({
@@ -3519,6 +3513,7 @@ function salvarFichaLocal() {
             defesaBase: getValor('defesa-personagem') || 0,
             forca: getValor('forca'), agilidade: getValor('agilidade'), vigor: getValor('vigor'), 
             intelecto: getValor('intelecto'), sabedoria: getValor('sabedoria'), carisma: getValor('carisma'),
+            dadosAtributos:{forca:obterDadoAtributo('forca'),agilidade:obterDadoAtributo('agilidade'),vigor:obterDadoAtributo('vigor'),intelecto:obterDadoAtributo('intelecto'),presenca:obterDadoAtributo('presenca')},
             hpAtual: getValor('vida-atual'), hpMax: getValor('vida-max'), hpTemporario: getValor('vida-temporaria'),
             mpAtual: getValor('mana-atual'), mpMax: getValor('mana-max'), mpTemporario: getValor('mana-temporaria'), moedas: getValor('moedas-atual'),
             img: obterRetratoAtivo(),
@@ -4205,34 +4200,8 @@ function salvarFichaLocal() {
 
         window.penalidadeGlobalAtual = penalidadeArmaduraTotal;
 
-        listaPericiasBase.forEach(p => { 
-            if(!dbPericias[p.n]) dbPericias[p.n] = {treinado: false, bonus: 0, total: 0};
-            let d = dbPericias[p.n]; 
-            let totalBase = getValor(p.a) + (d.treinado ? bonusProf : 0) + (parseFloat(d.bonus) || 0) + calcularBonusGruposPericia(p.n); 
-            
-            if (periciasComPenalidade.includes(p.n.toLowerCase().trim())) {
-                d.total = totalBase - penalidadeArmaduraTotal;
-                d.penalidadeAplicada = penalidadeArmaduraTotal > 0 ? penalidadeArmaduraTotal : 0;
-            } else {
-                d.total = totalBase;
-                d.penalidadeAplicada = 0;
-            }
-        });
-
-        dbPericiasCustom.forEach(p => {
-            if(!dbPericias[p.nome]) dbPericias[p.nome] = {treinado: false, bonus: 0, total: 0};
-            let d = dbPericias[p.nome];
-            let totalBase = getValor(p.atributo) + (d.treinado ? bonusProf : 0) + (parseFloat(d.bonus) || 0) + calcularBonusGruposPericia(p.nome);
-            
-            if (periciasComPenalidade.includes(p.nome.toLowerCase().trim())) {
-                d.total = totalBase - penalidadeArmaduraTotal;
-                d.penalidadeAplicada = penalidadeArmaduraTotal > 0 ? penalidadeArmaduraTotal : 0;
-            } else {
-                d.total = totalBase;
-                d.penalidadeAplicada = 0;
-            }
-        });
-
+        listaPericiasBase.forEach(p=>{if(!dbPericias[p.n])dbPericias[p.n]={treinado:false,grau:4,bonus:0,total:0};const d=dbPericias[p.n];d.grau=DADOS_GRADUAIS.includes(Number(d.grau))?Number(d.grau):(d.treinado?6:4);d.treinado=d.grau>4;const t=(Number(d.bonus)||0)+calcularBonusGruposPericia(p.n);d.total=t-(periciasComPenalidade.includes(p.n.toLowerCase().trim())?penalidadeArmaduraTotal:0);d.penalidadeAplicada=periciasComPenalidade.includes(p.n.toLowerCase().trim())?penalidadeArmaduraTotal:0;});
+        dbPericiasCustom.forEach(p=>{if(!dbPericias[p.nome])dbPericias[p.nome]={treinado:false,grau:4,bonus:0,total:0};const d=dbPericias[p.nome];d.grau=DADOS_GRADUAIS.includes(Number(d.grau))?Number(d.grau):(d.treinado?6:4);d.treinado=d.grau>4;const t=(Number(d.bonus)||0)+calcularBonusGruposPericia(p.nome);d.total=t-(periciasComPenalidade.includes(p.nome.toLowerCase().trim())?penalidadeArmaduraTotal:0);d.penalidadeAplicada=periciasComPenalidade.includes(p.nome.toLowerCase().trim())?penalidadeArmaduraTotal:0;});
         renderizarPericias();
         sincronizarComMestre();
     }
@@ -4388,6 +4357,13 @@ function salvarFichaLocal() {
         atualizarBarras(); 
         if (id === 'moedas-atual') recalcularTudo(); 
     }
+
+    const DADOS_GRADUAIS=[4,6,8,10,12];
+    function svgDado(f){const formas={4:'<path d="M50 5 L7 91 L93 91 Z"/>',6:'<path d="M50 4 L94 27 L94 73 L50 96 L6 73 L6 27 Z"/>',8:'<path d="M50 3 L97 50 L50 97 L3 50 Z"/>',10:'<path d="M50 3 L88 17 L98 58 L74 94 L26 94 L2 58 L12 17 Z"/>',12:'<path d="M50 3 L82 12 L97 40 L88 75 L50 97 L12 75 L3 40 L18 12 Z"/>'};return '<svg viewBox="0 0 100 100" role="img" aria-label="d'+f+'"><g fill="#050505" stroke="#050505" stroke-width="2">'+(formas[f]||formas[6])+'</g><path d="M50 4V96 M5 50H95" stroke="#fff" stroke-width="5"/><text x="50" y="59" text-anchor="middle" font-family="Arial" font-size="25" font-weight="900" fill="#fff">'+f+'</text></svg>';}
+    function atualizarIconeAtributo(id){const b=document.getElementById('visual-'+id),sel=document.getElementById('dado-'+id);if(b&&sel)b.innerHTML=svgDado(Number(sel.value)||4);}
+    function obterDadoAtributo(id){const map={sabedoria:'intelecto',carisma:'presenca'};return Number(document.getElementById('dado-'+(map[id]||id))?.value)||4;}
+    function rolarTesteAtributo(id,n){rolarTesteGradual(n,obterDadoAtributo(id),4,0);}
+    function rolarTesteGradual(nome,da,dp,bonus=0){if(diceState!==0)return;currentRollData={nome,bonus:Number(bonus)||0,isGradualTest:true,resultadoAtributo:Math.floor(Math.random()*da)+1,resultadoPericia:Math.floor(Math.random()*dp)+1,dadoAtributo:da,dadoPericia:dp};iniciarGiroDado(nome,0,'#111');}
 
     function getValor(id) { 
         let el = document.getElementById(id);
@@ -4617,13 +4593,15 @@ function salvarFichaLocal() {
             let bonusGrupo = calcularBonusGruposPericia(p.n);
             let bonusTag = bonusGrupo !== 0 ? `<div class="bonus-pericia-tag">(${formatarValorBonus(bonusGrupo)} BÔNUS)</div>` : '';
 
+            const grau = DADOS_GRADUAIS.includes(Number(d.grau)) ? Number(d.grau) : (d.treinado ? 6 : 4);
             grid.innerHTML += `
-                <div class="pericia-card ${d.treinado ? 'treinado' : ''}" onclick="abrirModalPericia('${safePN}', ${p.isCustom})">
+                <div class="pericia-card ${grau > 4 ? 'treinado' : ''}" onclick="abrirModalPericia('${safePN}', ${p.isCustom})">
                     <div class="pericia-header">${p.n} ${attrTag} ${penTag} ${condicaoTag} ${bonusTag}</div>
-                    <div class="pericia-roll-box" onclick="event.stopPropagation(); rolarDado('${safePN}', ${d.total})">
-                        <img src="${DADO_IMG_URL}" class="icone-dado" style="margin-right:5px;"> <span>${d.total >= 0 ? '+'+d.total : d.total}</span>
+                    <div class="pericia-roll-box" onclick="event.stopPropagation(); rolarTesteGradual('${safePN}', obterDadoAtributo('${p.a}'), ${grau}, (Number(d.bonus)||0) + calcularBonusGruposPericia('${safePN}') + penalidadeCondicoesParaRolagem('${safePN}'))">
+                        <span class="dado-mini">${svgDado(grau)}</span><span>d${grau}</span>
                     </div>
                 </div>`;
+
         });
     }
 
@@ -5622,7 +5600,7 @@ function salvarFichaLocal() {
         if(!d) return;
         
         document.getElementById('mp-nome').innerText = nome; 
-        document.getElementById('mp-treinado').checked = d.treinado; 
+        document.getElementById('mp-grau').value = String(DADOS_GRADUAIS.includes(Number(d.grau))?d.grau:(d.treinado?6:4)); 
         document.getElementById('mp-bonus').value = d.bonus; 
         document.getElementById('mp-total').innerText = d.total; 
         document.getElementById('btn-remover-pericia').style.display = isCustom ? 'block' : 'none';
@@ -5632,7 +5610,7 @@ function salvarFichaLocal() {
     function salvarPericia() { 
         let d = dbPericias[periciaAbertaNome]; 
         if(!d) return;
-        d.treinado = document.getElementById('mp-treinado').checked; 
+        d.grau=Number(document.getElementById('mp-grau').value)||4; d.treinado=d.grau>4; 
         d.bonus = parseFloat(document.getElementById('mp-bonus').value) || 0; 
         recalcularTudo(); 
         document.getElementById('mp-total').innerText = d.total; 
@@ -6329,6 +6307,7 @@ function salvarFichaLocal() {
             mostrarResultadoFinal();
             return;
         }
+        if(currentRollData.isGradualTest){box.style.opacity='1';box.style.zIndex='9999';overlay.style.zIndex='9998';mostrarResultadoFinal();return;}
         let expressao = "1d20";
         if (window.diceBoxReady) {
             box.style.opacity = '0'; overlay.style.zIndex = "3999";
@@ -6447,7 +6426,11 @@ function salvarFichaLocal() {
             let tipoCategoriaLog = ""; 
             let corCategoriaLog = "";
 
-            if (currentRollData.isDano) {
+            if (currentRollData.isGradualTest) {
+                const total=currentRollData.resultadoAtributo+currentRollData.resultadoPericia+(Number(currentRollData.bonus)||0)+penalidadeCondicoesParaRolagem(nome);
+                resultadoLog=total;detalhesLog='Atributo d'+currentRollData.dadoAtributo+': '+currentRollData.resultadoAtributo+' + Perícia d'+currentRollData.dadoPericia+': '+currentRollData.resultadoPericia+(currentRollData.bonus?' + Bônus: '+currentRollData.bonus:'');tipoCategoriaLog='TESTE';corCategoriaLog='#111';box.style.borderColor=corCategoriaLog;
+                finalHtml='<span class="pop-pericia-nome">'+nome+'</span><span class="pop-total">'+total+'</span><div class="pop-categoria-badge" style="background:#111">TESTE</div><br><span class="pop-detalhes">'+detalhesLog+'</span><br><small class="pop-hint">Clique na tela para fechar</small>';
+            } else if (currentRollData.isDano) {
                 let totalDano = Number.isFinite(currentRollData.totalDanoRolado) ? currentRollData.totalDanoRolado : (currentRollData.isFisico ? currentRollData.valorFisico : calcularDanoStr(currentRollData.expressao)); 
                 let corCataroria = "#8b0000"; 
                 let categoria = "DANO";
