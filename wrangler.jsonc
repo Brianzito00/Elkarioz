@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.cloudflare.com/wrangler.json",
+  "name": "elkarioz",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "elkarioz-db",
+      "database_id": "7a8fda16-75a1-4183-9304-6924a7f63e06"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "ElkariozRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["ElkariozRoom"] }
+  ]
+}
