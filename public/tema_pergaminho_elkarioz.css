@@ -550,3 +550,385 @@ body, .ficha-container, .conteudo-principal, .sidebar-direita,
 .ficha-container button.btn-atq:hover { background: #a93630 !important; }
 .ficha-container .arma-equipada-botoes .box-dano:hover,
 .ficha-container button.box-dano:hover { background: #70513b !important; }
+
+/* =========================================================
+   SISTEMA DE CONTRASTE — PALETA PERGAMINHO ELKARIOZ
+   Hierarquia: papel claro + tinta escura + acentos profundos.
+   Não altera dimensões, posicionamento ou comportamento.
+   ========================================================= */
+:root {
+  --elk-paper: #f8f1e4;
+  --elk-paper-raised: #fffaf1;
+  --elk-paper-soft: #eee2cf;
+  --elk-paper-deep: #dfc9ad;
+  --elk-ink: #30211b;
+  --elk-ink-soft: #594238;
+  --elk-muted: #6c574b;
+  --elk-line: #b89b7e;
+  --elk-line-strong: #8e6c53;
+  --elk-wine: #512b25;
+  --elk-wine-hover: #69382f;
+  --elk-olive: #40572c;
+  --elk-olive-hover: #526d37;
+  --elk-blue: #315b70;
+  --elk-red: #8b302b;
+  --elk-gold: #80551e;
+}
+
+/* Fundo geral: papel claro, sem áreas pretas atrás da ficha. */
+html, body {
+  background: #d8c09f !important;
+  color: var(--elk-ink) !important;
+}
+body {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(255,248,231,.62), transparent 42%),
+    radial-gradient(ellipse at 90% 92%, rgba(117,78,52,.12), transparent 38%),
+    linear-gradient(135deg,#c9a985 0%,#e7d5b8 48%,#d6bd9b 100%) !important;
+}
+
+/* Superfícies principais e cartões de conteúdo. */
+.ficha-container {
+  background: var(--elk-paper) !important;
+  color: var(--elk-ink) !important;
+  border-color: var(--elk-line-strong) !important;
+}
+.ficha-container :is(
+  .header-rpg-container,.sidebar-atributos,.sidebar-direita,
+  .conteudo-principal,.box-rpg,.grimorio-section,.carga-container,
+  .moedas-container,.temporario-module,.status-module,.hab-category-wrapper,
+  .hab-subitem,.companheiro-card,.magia-card,.catalogo-magia-card,
+  .arma-equipada-card,.mundo-diario,.mundo-diario-coluna,
+  .mundo-registro-card,.atributo-box,.defesa-box,.temporarios-container,
+  .catalogo-magias-filtros,.catalogo-magias-painel,.pericia-card
+) {
+  color: var(--elk-ink) !important;
+  border-color: var(--elk-line) !important;
+}
+.ficha-container :is(
+  .header-rpg-container,.sidebar-atributos,.sidebar-direita,
+  .conteudo-principal,.box-rpg,.grimorio-section,.carga-container,
+  .moedas-container,.temporario-module,.status-module,.hab-category-wrapper,
+  .hab-subitem,.companheiro-card,.magia-card,.arma-equipada-card,
+  .mundo-diario,.mundo-diario-coluna,.mundo-registro-card,
+  .atributo-box,.defesa-box,.temporarios-container
+) {
+  background-color: var(--elk-paper-raised) !important;
+}
+
+/* Texto em cartões claros: remove heranças brancas de estilos antigos. */
+.ficha-container :is(
+  .header-rpg-container,.sidebar-atributos,.sidebar-direita,
+  .conteudo-principal,.box-rpg,.grimorio-section,.carga-container,
+  .moedas-container,.temporario-module,.status-module,.hab-category-wrapper,
+  .hab-subitem,.companheiro-card,.magia-card,.arma-equipada-card,
+  .mundo-diario,.mundo-diario-coluna,.mundo-registro-card,
+  .atributo-box,.defesa-box,.temporarios-container,
+  .pericia-card,.catalogo-magia-card
+) :is(h1,h2,h3,h4,p,span,label,strong,small,em,li) {
+  color: var(--elk-ink) !important;
+  text-shadow: none !important;
+}
+.ficha-container :is(
+  .companheiro-desc,.grimorio-heading p,.mundo-registro-info p,
+  .mundo-coluna-titulo small,.placeholder-dashed,.catalogo-magia-fonte,
+  .catalogo-magia-meta,.catalogo-magias-resumo,.pericia-descricao,
+  .hab-subitem small
+) {
+  color: var(--elk-muted) !important;
+}
+
+/* Cabeçalho vinho: texto claro apenas onde o fundo é escuro. */
+.ficha-container .sheet-toolbar {
+  background: linear-gradient(115deg,#3d211d 0%,#563027 58%,#704536 100%) !important;
+  border-color: #805746 !important;
+}
+.ficha-container .sheet-toolbar :is(*, *::before, *::after) {
+  text-shadow: none !important;
+}
+.ficha-container .sheet-toolbar :is(
+  .sheet-brand,.sheet-brand strong,.sheet-brand-kicker,
+  .sheet-autosave,.player-uid-badge,.sheet-toolbar-label
+) {
+  color: #fff8eb !important;
+}
+.ficha-container .sheet-brand-mark {
+  background: linear-gradient(145deg,#6b8148,#40572c) !important;
+  color: #fffaf1 !important;
+}
+
+/* Navegação: inativo legível; ativo verde escuro com texto branco. */
+.ficha-container .tabs-nav {
+  background: #e9dac2 !important;
+  border-color: var(--elk-line-strong) !important;
+}
+.ficha-container .tab-btn {
+  color: #49352b !important;
+  background: transparent !important;
+}
+.ficha-container .tab-btn:hover {
+  color: #2d201a !important;
+  background: #fff8ec !important;
+}
+.ficha-container .tab-btn.active {
+  color: #fffaf1 !important;
+  background: var(--elk-olive) !important;
+  border-color: #304421 !important;
+}
+
+/* Títulos e rótulos da ficha. */
+.ficha-container :is(
+  .section-title,.list-section-title,.input-wrapper label,.bar-title,
+  .carga-texto,.moedas-title,.pericia-header,.hab-category-title,
+  .grimorio-heading h3,.defesa-box label,.equip-label,
+  .mundo-coluna-titulo strong,.mundo-registro-info strong,
+  .max-box label,.temporario-titulo
+) {
+  color: #39271f !important;
+  text-shadow: none !important;
+}
+.ficha-container :is(.section-title,.hab-category-title) {
+  border-bottom-color: #a17d60 !important;
+}
+
+/* Campos: texto escuro, placeholder distinguível e foco evidente. */
+.ficha-container :is(input,textarea,select),
+.modal-content :is(input,textarea,select),
+#modal-catalogo-magias :is(input,textarea,select) {
+  color: #2e211b !important;
+  -webkit-text-fill-color: #2e211b !important;
+  background: #fffdf8 !important;
+  border-color: #ad9074 !important;
+  caret-color: #40572c !important;
+}
+.ficha-container :is(input,textarea,select)::placeholder,
+.modal-content :is(input,textarea)::placeholder,
+#modal-catalogo-magias :is(input,textarea)::placeholder {
+  color: #776354 !important;
+  -webkit-text-fill-color: #776354 !important;
+  opacity: 1 !important;
+}
+.ficha-container :is(input,textarea,select):focus,
+.modal-content :is(input,textarea,select):focus,
+#modal-catalogo-magias :is(input,textarea,select):focus {
+  border-color: #40572c !important;
+  box-shadow: 0 0 0 3px rgba(64,87,44,.2) !important;
+  outline: none !important;
+}
+
+/* Atributos e perícias: estados distintos sem perder legibilidade. */
+.ficha-container .atributo-box {
+  background: #fffaf1 !important;
+  border: 1px solid #a9896b !important;
+}
+.ficha-container .atributo-box label {
+  background: #40572c !important;
+  color: #fffaf1 !important;
+}
+.ficha-container .atributo-box label * {
+  color: #fffaf1 !important;
+}
+.ficha-container .atributo-box input,
+.ficha-container .defesa-valor,
+.ficha-container #defesa-personagem {
+  color: #2e211b !important;
+  -webkit-text-fill-color: #2e211b !important;
+}
+.ficha-container .pericia-card {
+  background: #fffaf1 !important;
+  border: 1px solid #b89b7e !important;
+  color: #30211b !important;
+}
+.ficha-container .pericia-card.treinado {
+  background: #e7eddc !important;
+  border-color: #718653 !important;
+}
+.ficha-container .pericia-card :is(.pericia-header,span,strong,small) {
+  color: #30211b !important;
+}
+.ficha-container .pericia-roll-box {
+  background: #eadcc8 !important;
+  color: #39271f !important;
+  border-color: #b89b7e !important;
+}
+.ficha-container .pericia-card.treinado .pericia-roll-box {
+  background: #40572c !important;
+  color: #fffaf1 !important;
+  border-color: #304421 !important;
+}
+
+/* Botões de ação: cores profundas com texto branco de alto contraste. */
+.ficha-container :is(.btn-acao,.btn-entrar,.btn-salvar,.btn-disparar,
+.btn-recarregar,.btn-item-editar,.btn-item-apagar,.catalogo-magia-btn) {
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+.ficha-container :is(.btn-acao,.btn-entrar,.btn-salvar,.btn-disparar) {
+  background: #40572c !important;
+  border-color: #304421 !important;
+}
+.ficha-container :is(.btn-acao,.btn-entrar,.btn-salvar,.btn-disparar):hover {
+  background: #526d37 !important;
+}
+.ficha-container :is(.btn-acao.red,.btn-apagar,.btn-item-apagar,
+.btn-atq) {
+  background: #8b302b !important;
+  border-color: #64221f !important;
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+.ficha-container :is(.btn-acao.blue,.btn-status) {
+  background: #315b70 !important;
+  border-color: #244454 !important;
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+.ficha-container :is(.box-dano) {
+  background: #59402f !important;
+  border-color: #38271f !important;
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+
+/* Barras de recursos: trilho escuro e números claros; preenchimentos distintos. */
+.ficha-container .glass-track {
+  background: #45342d !important;
+  border-color: #8e6c53 !important;
+}
+.ficha-container .atual-input {
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65) !important;
+}
+.ficha-container .status-module:first-child .circle-icon {
+  background: #8b302b !important;
+  color: #fffaf1 !important;
+}
+.ficha-container .status-module:last-child .circle-icon {
+  background: #315b70 !important;
+  color: #fffaf1 !important;
+}
+.ficha-container .carga-barra-bg {
+  background: #e7d7c1 !important;
+  border-color: #ad9074 !important;
+}
+.ficha-container .carga-barra-fill {
+  background: linear-gradient(90deg,#40572c,#809653) !important;
+}
+
+/* Modais comuns: fundo marfim, conteúdo escuro, ações preservam texto claro. */
+.modal-content,#dice-result-container,#painel-regras {
+  background: #fff8ec !important;
+  color: #30211b !important;
+  border-color: #9c795e !important;
+}
+.modal-content :is(h1,h2,h3,h4,p,span,label,strong,small,li,div),
+#dice-result-container :is(.pop-pericia-nome,.pop-detalhes,.pop-hint,.pop-total,.log-details) {
+  color: #30211b !important;
+  text-shadow: none !important;
+}
+.modal-content :is(.btn-acao,.btn-salvar,.btn-apagar,.btn-disparar,
+.btn-recarregar,.catalogo-magia-btn,.bonus-remove-btn,.mundo-registro-salvar),
+.modal-content :is(.btn-acao,.btn-salvar,.btn-apagar,.btn-disparar) * {
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+.modal-content :is(input,textarea,select) {
+  background: #fffdf8 !important;
+  color: #2e211b !important;
+  -webkit-text-fill-color: #2e211b !important;
+}
+.modal-content .fechar-modal {
+  color: #39271f !important;
+  background: #eee2cf !important;
+}
+
+/* Catálogo de magias: painel vinho, filtros claros e cartões de papel. */
+#modal-catalogo-magias .catalogo-magias-painel {
+  background: linear-gradient(145deg,#4b2b24,#34211d) !important;
+  border-color: #9b795f !important;
+  color: #fff3df !important;
+}
+#modal-catalogo-magias .catalogo-magias-painel :is(
+  .catalogo-popup-heading h3,.catalogo-popup-heading p,
+  .catalogo-magias-resumo,.catalogo-popup-acoes
+) {
+  color: #fff3df !important;
+}
+#modal-catalogo-magias .catalogo-magias-filtros {
+  background: #eee2cf !important;
+  border-color: #a9896b !important;
+}
+#modal-catalogo-magias .catalogo-magia-card {
+  background: #fffaf1 !important;
+  border-color: #c3a98d !important;
+  color: #30211b !important;
+}
+#modal-catalogo-magias .catalogo-magia-card :is(
+  .catalogo-magia-nome,.catalogo-magia-meta,.catalogo-magia-fonte,
+  .catalogo-magia-descricao,.catalogo-magia-chip
+) {
+  color: #30211b !important;
+}
+#modal-catalogo-magias .catalogo-magia-btn {
+  background: #40572c !important;
+  border-color: #304421 !important;
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+
+/* Notificações e painéis auxiliares. */
+.ficha-container .toast-entry,.toast-entry {
+  background: #fff8ec !important;
+  color: #30211b !important;
+  border-color: #9c795e !important;
+}
+.toast-entry :is(.log-player-name,.log-roll-name,.log-details) {
+  color: #30211b !important;
+  text-shadow: none !important;
+}
+#painel-regras .painel-regras-header,.painel-regras-header {
+  background: #512b25 !important;
+}
+#painel-regras .painel-regras-titulo,.painel-regras-titulo {
+  color: #fff8eb !important;
+}
+.ficha-container :is(.btn-moeda,.companheiro-vida-btn,.portrait-config-btn,
+.portrait-state-label,.btn-modo-combate,.btn-filtro-pericias) {
+  background: #eee2cf !important;
+  border-color: #ad9074 !important;
+  color: #39271f !important;
+  -webkit-text-fill-color: #39271f !important;
+}
+.ficha-container :is(.btn-moeda:hover,.companheiro-vida-btn:hover,
+.portrait-config-btn:hover,.btn-modo-combate:hover,.btn-filtro-pericias:hover) {
+  background: #e1ebd4 !important;
+  border-color: #526d37 !important;
+}
+.ficha-container .btn-filtro-pericias.ativo {
+  background: #40572c !important;
+  color: #fffaf1 !important;
+  -webkit-text-fill-color: #fffaf1 !important;
+}
+.ficha-container :is(.mundo-item-recebido,#mv-desc,#mmd-desc,
+.mv-item-info,.mv-item-descricao) {
+  background: #f1e5d2 !important;
+  color: #30211b !important;
+  border-color: #c3a98d !important;
+}
+.ficha-container :is(.mundo-item-recebido,#mv-desc,#mmd-desc,
+.mv-item-info,.mv-item-descricao) * {
+  color: #30211b !important;
+}
+
+/* Foco de teclado visível e rolagem discreta. */
+.ficha-container :is(button,a,input,textarea,select,[tabindex]):focus-visible,
+.modal-content :is(button,a,input,textarea,select,[tabindex]):focus-visible {
+  outline: 2px solid #315b70 !important;
+  outline-offset: 2px !important;
+}
+::-webkit-scrollbar-track { background: #e7d7c1 !important; }
+::-webkit-scrollbar-thumb { background: #98785e !important; border-color: #e7d7c1 !important; }
+::-webkit-scrollbar-thumb:hover { background: #526d37 !important; }
