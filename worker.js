@@ -69,7 +69,11 @@ export class ElkariozRoom {
         case "solicitarEstadoSala": {
           const room = String(data || "").trim().toUpperCase();
           attachment.sala = room; ws.serializeAttachment(attachment);
-          this.send(ws,"estadoSalaCompleto",await this.readState("room:"+room,{})); break;
+          const state=await this.readState("room:"+room,{});
+          const saved=await this.env.DB.prepare("SELECT id_unico,dados FROM fichas WHERE uid_sala = ?").bind(room).all();
+          for(const row of (saved.results||[])){try{const ficha=JSON.parse(row.dados);state[row.id_unico]={...ficha,...(state[row.id_unico]||{})};}catch{}}
+          await this.ctx.storage.put("room:"+room,state);
+          this.send(ws,"estadoSalaCompleto",state); break;
         }
         case "atualizarDados": {
           if (!data?.uid || !data?.dados?.idUnico) break;
