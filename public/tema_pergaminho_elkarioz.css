@@ -932,3 +932,18 @@ body {
 ::-webkit-scrollbar-track { background: #e7d7c1 !important; }
 ::-webkit-scrollbar-thumb { background: #98785e !important; border-color: #e7d7c1 !important; }
 ::-webkit-scrollbar-thumb:hover { background: #526d37 !important; }
+
+
+/* Correção explícita das cores das barras de recursos. */
+.ficha-container .glass-track > .liquid-fill.vida-color,
+.ficha-container .glass-track .liquid-fill.vida-color {
+  background: linear-gradient(90deg, #9f1239 0%, #e11d48 55%, #fb7185 100%) !important;
+  background-color: #e11d48 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 10px rgba(225,29,72,.28) !important;
+}
+.ficha-container .glass-track > .liquid-fill.mana-color,
+.ficha-container .glass-track .liquid-fill.mana-color {
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 55%, #60a5fa 100%) !important;
+  background-color: #2563eb !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 10px rgba(37,99,235,.28) !important;
+}
