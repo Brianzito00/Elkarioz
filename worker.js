@@ -11,7 +11,7 @@ export default {
     }
     const assetPath = url.pathname === "/" ? "/ficha.html" : url.pathname;
     if (assetPath.includes("..") || assetPath.startsWith("//")) return new Response("Not found", {status:404});
-    const cacheKey = new Request("https://elkarioz-static-cache.invalid" + assetPath);
+    const cacheKey = new Request("https://elkarioz-static-cache.invalid" + assetPath + "?v=palette-20261228");
     const cache = caches.default;
     let response = await cache.match(cacheKey);
     if (!response) {
