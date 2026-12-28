@@ -18,6 +18,9 @@ export default {
       const upstream = await fetch(ASSET_BASE + assetPath);
       if (!upstream.ok) return new Response("Arquivo não encontrado.", {status:upstream.status===404?404:502});
       const headers = new Headers(upstream.headers);
+      const extension = assetPath.split(".").pop().toLowerCase();
+      const mime = { html:"text/html; charset=utf-8", css:"text/css; charset=utf-8", js:"text/javascript; charset=utf-8", json:"application/json; charset=utf-8", svg:"image/svg+xml", png:"image/png", jpg:"image/jpeg", jpeg:"image/jpeg", webp:"image/webp", gif:"image/gif", pdf:"application/pdf", woff2:"font/woff2" }[extension];
+      if (mime) headers.set("Content-Type", mime);
       headers.set("Cache-Control", assetPath.endsWith(".html") ? "public, max-age=60, s-maxage=300" : "public, max-age=3600, s-maxage=86400");
       headers.set("Access-Control-Allow-Origin","*");
       response = new Response(upstream.body,{status:upstream.status,headers});
