@@ -109,7 +109,7 @@ export class ElkariozRoom {
         }
         case "portrait_overlay_toggle": {
           const room=String(data?.sala||"").trim().toUpperCase(),id=String(data?.playerId||"").trim().slice(0,40),url=String(data?.url||"").trim();
-          if(!room||!id||!url||url.length>250000||!(url.startsWith("http://")||url.startsWith("https://")||/^\\/[^/]/.test(url)||url.startsWith("data:image/"))){await this.ack(ws,ackId,{ok:false,error:"Configure a mesa e uma foto válida."});break;}
+          if(!room||!id||!url||url.length>250000||!(url.startsWith("http://")||url.startsWith("https://")||(url.startsWith("/")&&!url.startsWith("//"))||url.startsWith("data:image/"))){await this.ack(ws,ackId,{ok:false,error:"Configure a mesa e uma foto válida."});break;}
           const old=await this.readState("portrait:"+room,{sala:room,visible:false}),kind=["local","monstro","npc"].includes(data.kind)?data.kind:"personagem",portrait={sala:room,visible:true,playerId:id,nome:String(data.nome||"Aventureiro").slice(0,90),raca:String(data.raca||"").slice(0,65),kind,url,updatedAt:Date.now()},local=old?.kind==="local"?old:(old?.localRetorno||null);
           let next,visible;if(old?.visible&&old.playerId===id){visible=false;next=kind!=="local"&&local?{...local,visible:true,updatedAt:Date.now()}:{sala:room,visible:false,updatedAt:Date.now()};}else{visible=true;next=kind==="local"?portrait:(local?{...portrait,localRetorno:local}:portrait);}
           await this.ctx.storage.put("portrait:"+room,next);this.broadcast("portrait_overlay_state",next,null,peer=>(peer.deserializeAttachment()||{}).overlaySala===room);await this.ack(ws,ackId,{ok:true,visible});break;
